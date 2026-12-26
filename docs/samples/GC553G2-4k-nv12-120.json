@@ -1,0 +1,12 @@
+{
+  "api": "PyAV / DirectShow demux",
+  "requested": {
+    "video_size": "3840x2160",
+    "framerate": "120",
+    "pixel_format": "nv12"
+  },
+  "scope": "Packet delivery only. Unique frame rate and bus encoding unknown.",
+  "status": "open_failed",
+  "error": "OSError",
+  "errno": 5
+}

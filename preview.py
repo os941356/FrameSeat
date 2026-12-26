@@ -12,6 +12,8 @@ import time
 import subprocess
 import re
 import threading
+from urllib.parse import quote
+import capture_modes as modes
 
 import cv2
 import numpy as np
@@ -24,7 +26,7 @@ from PySide6.QtWidgets import (
     QLabel, QSizePolicy, QPushButton, QSlider, QProgressBar, QCheckBox, QDialog, QLineEdit,
 )
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
-from PySide6.QtCore import Qt, QThread, Signal, QTimer, QSettings
+from PySide6.QtCore import Qt, QThread, Signal, QTimer, QSettings, QProcess
 from PySide6.QtGui import QSurfaceFormat
 from hdr_player import HDRView
 from mirror_view import MirrorView
@@ -344,15 +346,8 @@ def list_dshow_video_devices() -> list[tuple[str, int]]:
             print(f'[DShow] {source} 列舉:', names)
             return [(name, i) for i, name in enumerate(names)]
 
-    # 最後手段：index 掃描（注意：這些名稱 PyAV 無法使用）
-    result = []
-    for i in range(12):
-        cap = cv2.VideoCapture(i, cv2.CAP_DSHOW)
-        if cap.isOpened():
-            result.append((f'裝置 {i}', i))
-            cap.release()
-    print('[DShow] index 掃描（PyAV 不可用的名稱）:', [r[0] for r in result])
-    return result
+    # Numeric OpenCV indices cannot be opened by name in PyAV.
+    return []
 
 
 def list_msmf_video_devices() -> list[tuple[str, int]]:
@@ -376,7 +371,9 @@ def list_msmf_video_devices() -> list[tuple[str, int]]:
 # 各格式在本卡（GC553G2）各解析度的 fps 上限。
 # NV12（未壓縮）受 USB 10G 頻寬限制；MJPEG（壓縮）可直接 set 進 SDK 模式，
 # 上限遠高於 ffmpeg -list_options 列舉值（4K120 實測可開）。
-def _max_fps(codec: str, w: int) -> int:
+def _max_fps(codec: str, w: int, device: str) -> float:
+    if not modes.is_gc553g2(device):
+        return float('inf')
     if codec == 'p010':
         return 30 if w >= 3840 else 60
     if codec in ('mjpeg', 'mjpeg_gpu'):
@@ -414,11 +411,12 @@ class CaptureThread(QThread):
         self.req_w       = req_w
         self.req_h       = req_h
         self.codec       = codec               # 'nv12'(無損) 或 'mjpeg'(壓縮，可上 4K)
-        self.req_fps     = min(int(req_fps), _max_fps(codec, req_w))
+        self.req_fps     = min(req_fps, _max_fps(codec, req_w, device_name))
         self._running    = True
         self.sdr_motion = False
         self.lan_stream = None
         self.last_error = ''
+        self.open_failures = 0
         self._last_w     = self._last_h = 0
         self._container  = None
         self.frames      = 0     # 累計實際解出的影格數（給 GUI 算實測 fps）
@@ -483,6 +481,7 @@ class CaptureThread(QThread):
                 continue
             self._container = container
             try:
+                self.last_error = ''
                 stream = container.streams.video[0]
                 for frame in container.decode(stream):
                     if not self._running:
@@ -494,7 +493,7 @@ class CaptureThread(QThread):
                     if self.sdr_motion and self.codec == 'nv12':
                         # Keep the PyAV frame alive through upload; no host RGB conversion.
                         payload = (frame, time.perf_counter())
-                    elif self.codec == 'mjpeg':
+                    elif self.codec == 'mjpeg' and frame.format.name in ('nv12', 'yuvj420p', 'yuv420p') and h % 4 == 0:
                         # to_ndarray() 已配置獨立新陣列（非 decoder 緩衝 view），跨執行緒安全、免 copy。
                         # GPU(cuvid) 解出 nv12（2 平面），CPU 軟解出 yuvj420p/i420（3 平面）→ 各自上 GPU 轉色。
                         buf = frame.to_ndarray()
@@ -533,6 +532,8 @@ class CaptureThread(QThread):
         try:
             nvc_decode.init_context()
         except Exception as e:
+            self.open_failures += 1
+            self.last_error = 'GPU 初始化失敗，請選用一般 MJPEG 或未壓縮格式。'
             print(f"[Video] GPU 初始化失敗，請改用其他格式: {e}")
             return
         self._pkt_q   = collections.deque(maxlen=4)   # (seq, 壓縮封包 ndarray)
@@ -621,6 +622,7 @@ class CaptureThread(QThread):
                 continue
             self._container = container
             try:
+                self.last_error = ''
                 stream = container.streams.video[0]
                 for packet in container.demux(stream):
                     if not self._running:
@@ -659,7 +661,7 @@ class CaptureThread(QThread):
         解碼遠快於來源 → 緩衝給小，延遲最低。"""
         opts = {
             'video_size':   f'{self.req_w}x{self.req_h}',
-            'framerate':    str(self.req_fps),
+            'framerate':    modes.rate_string(self.req_fps),
             'vcodec':       'mjpeg',
             'rtbufsize':    '4M',
             'fflags':       'nobuffer',
@@ -671,13 +673,15 @@ class CaptureThread(QThread):
                   f"{self.req_w}×{self.req_h} @ {self.req_fps}fps")
             return container
         except Exception as e:
+            self.open_failures += 1
+            self.last_error = '無法開啟，請檢查訊號、格式或裝置是否被佔用。'
             print(f"[Video] PyAV 開啟失敗（無訊號或不支援此模式）: {e}")
             return None
 
     def _open(self):
         opts = {
             'video_size':   f'{self.req_w}x{self.req_h}',
-            'framerate':    str(self.req_fps),
+            'framerate':    modes.rate_string(self.req_fps),
             # 緩衝大小要平衡：太小(2M)會餓死 4K MJPEG 解碼(掉到 79)，太大會囤積成延遲。
             # NV12 消費端追得上來源 → 給小的最低延遲；MJPEG 解碼較慢 → 給幾幀餘裕避免餓死。
             'rtbufsize':    '8M' if self.codec == 'mjpeg' else '2M',
@@ -696,7 +700,7 @@ class CaptureThread(QThread):
                 print(f"[Video] CUDA hwaccel 不可用，改用 CPU 軟解: {e}")
                 hwaccel = None
         else:
-            opts['pixel_format'] = 'nv12'      # 未壓縮無損
+            opts['pixel_format'] = self.codec
         try:
             container = av.open(f'video={self.device_name}', format='dshow',
                                 options=opts, hwaccel=hwaccel)
@@ -705,6 +709,8 @@ class CaptureThread(QThread):
                   f"{self.req_w}×{self.req_h} @ {self.req_fps}fps")
             return container
         except Exception as e:
+            self.open_failures += 1
+            self.last_error = '無法開啟，請檢查訊號、格式或裝置是否被佔用。'
             print(f"[Video] PyAV 開啟失敗（無訊號或不支援此模式）: {e}")
             return None
 
@@ -1032,6 +1038,11 @@ class MainWindow(QMainWindow):
         self._capture: CaptureThread | None = None
         self._deferred_capture_action = None
         self._last_sdr = None
+        self._catalog = []
+        self._probe = None
+        self._attempts = []
+        self._saved_capture = None
+        self._mode_note = ''
         self._hdr_trial_at = None
         self._retry_hdr = None
         self._recovery_note = ''
@@ -1289,7 +1300,6 @@ class MainWindow(QMainWindow):
         self._preset.activated.connect(self._apply_preset)
         self._vol_slider.setValue(self._settings.value('audio/volume', 100, type=int))
         self._delay_slider.setValue(self._settings.value('audio/delay', 0, type=int))
-        self._save_video_profile()
         self._restart_capture()
 
     def _show_hdr_message(self, text):
@@ -1308,17 +1318,26 @@ class MainWindow(QMainWindow):
 
     def _apply_preset(self, index):
         target = self._preset.itemData(index)
-        if not target:
+        if not target or self._probe or not self._vid_combo.currentData():
             return
         self._recovery_note = ''
         self._confirm_hdr.hide()
         if target in ('sdr', 'sdr60', 'sdr120'):
             self._use_sdr(target[3:] or 'off')
             return
-        is4k = self._res_combo.currentData()[0] == 3840
-        for combo, value in ((self._res_combo, (3840,2160) if is4k else (2560,1440)),
-                             (self._fps_combo, 30 if is4k else 60),
-                             (self._fmt_combo, 'p010'), (self._hdr_mode, 'native'), (self._fg, target)):
+        if self._catalog:
+            hdr = [m for m in self._catalog if m.codec == 'p010']
+            if not hdr:
+                self._sync_mode_label()
+                self._show_hdr_message('此裝置沒有列出 P010，請選 SDR 播放。')
+                return
+            size = tuple(self._res_combo.currentData())
+            mode = next((m for m in hdr if m.size == size), hdr[0])
+        else:
+            mode = (modes.Mode(3840,2160,30,'p010') if self._res_combo.currentData()[0] == 3840
+                    else modes.Mode(2560,1440,60,'p010'))
+        self._choose_mode(mode)
+        for combo, value in ((self._hdr_mode, 'native'), (self._fg, target)):
             combo.blockSignals(True)
             self._set_combo_data(combo, value)
             combo.blockSignals(False)
@@ -1351,9 +1370,27 @@ class MainWindow(QMainWindow):
         if self._last_sdr and self._last_sdr[0] == device:
             _, size, fps, codec = self._last_sdr
         if target != 'off':
-            codec, fps = 'nv12', min(fps, _max_fps('nv12', size[0]))
+            codec, fps = 'nv12', min(fps, _max_fps('nv12', size[0], device))
+        if self._catalog:
+            sdr = [m for m in self._catalog if m.codec != 'p010']
+            if not sdr:
+                self._sync_mode_label()
+                self._show_hdr_message('此裝置沒有列出 SDR 模式，請嘗試轉 SDR 輸出。')
+                self._hdr_trial_at = None
+                return
+            if target != 'off':
+                nv12 = [m for m in sdr if m.codec == 'nv12']
+                if nv12:
+                    sdr = nv12
+                else:
+                    target = 'off'
+                    self._recovery_note = '此卡沒有列出 NV12，已選 SDR 原畫。'
+                    self._show_hdr_message(self._recovery_note)
+            mode = min(sdr, key=lambda m:(m.size != size, m.codec != codec, abs(m.fps-fps)))
+            codec, size, fps = mode.codec, mode.size, mode.fps
         self._settings.setValue('sdr/fg', target)
-        for combo, value in ((self._res_combo, size), (self._fps_combo, fps), (self._fmt_combo, codec), (self._fg, target)):
+        self._choose_mode(modes.Mode(*size, fps, codec))
+        for combo, value in ((self._fg, target),):
             combo.blockSignals(True)
             self._set_combo_data(combo, value)
             combo.blockSignals(False)
@@ -1447,10 +1484,15 @@ class MainWindow(QMainWindow):
             self._vid_combo.addItem(label, label)
             if label == saved_device:
                 saved_idx = self._vid_combo.count() - 1
-            lbl = label.lower()
-            if 'gc553' in lbl or 'live gamer' in lbl or (
-                    'avermedia' in lbl and 'virtual' not in lbl):
-                self._vid_combo.setCurrentIndex(self._vid_combo.count() - 1)
+        if saved_idx < 0 and self._vid_combo.count():
+            names = [self._vid_combo.itemText(i).lower() for i in range(self._vid_combo.count())]
+            candidates = [i for i,n in enumerate(names) if 'virtual' not in n and any(t in n for t in
+                          ('live gamer', 'gc553', 'elgato', 'avermedia', 'capture', 'hdmi', '擷取', '采集'))]
+            if candidates:
+                self._vid_combo.setCurrentIndex(next((i for i in candidates if modes.is_gc553g2(names[i])), candidates[0]))
+            else:
+                self._vid_combo.insertItem(0, '請選擇視訊裝置', '')
+                self._vid_combo.setCurrentIndex(0)
         if self._vid_combo.count() == 0:
             self._vid_combo.addItem("無裝置", "")
         elif saved_idx >= 0:
@@ -1471,74 +1513,146 @@ class MainWindow(QMainWindow):
                 return True
         return False
 
-    @staticmethod
-    def _is_gc553g2(device_name: str) -> bool:
-        name = device_name.lower()
-        return 'live gamer ultra 2.1' in name or 'gc553g2' in name
+    def _profile_key(self, name):
+        return 'devices/' + quote(self._vid_combo.currentData() or '', safe='') + '/' + name
+
+    def _read_mode(self):
+        device = self._vid_combo.currentData()
+        key = self._profile_key('video/')
+        if not self._settings.contains(key + 'width'):
+            if not device or device != self._settings.value('profile/device', ''):
+                return None
+            key = 'profile/'
+        return modes.Mode(self._settings.value(key+'width', 0, type=int),
+                          self._settings.value(key+'height', 0, type=int),
+                          self._settings.value(key+'fps', 0., type=float),
+                          self._settings.value(key+'codec', '', type=str))
+
+    def _replace_options(self, combo, items, selected):
+        previous = combo.blockSignals(True)
+        try:
+            combo.clear()
+            for label, data in items:
+                combo.addItem(label, data)
+            self._set_combo_data(combo, selected)
+        finally:
+            combo.blockSignals(previous)
+
+    def _choose_mode(self, mode):
+        size, fmt, fps = mode.size, mode.codec, mode.fps
+        if self._catalog:
+            sizes = sorted({m.size for m in self._catalog}, reverse=True)
+            if size not in sizes:
+                size = self._catalog[0].size
+            subset = [m for m in self._catalog if m.size == size]
+            codecs = list(dict.fromkeys(m.codec for m in subset))
+            if fmt not in codecs:
+                fmt = codecs[0]
+            rates = sorted({m.fps for m in subset if m.codec == fmt}, reverse=True)
+            fps = min(rates, key=lambda n: abs(n - fps))
+            labels = {**modes.FORMATS, 'mjpeg_gpu':'MJPEG · GPU'}
+        else:
+            sizes, rates = RESOLUTIONS, FRAMERATES
+            labels = {'nv12':'NV12 未壓縮', 'mjpeg':'MJPEG', 'p010':'P010 · 10-bit', 'yuyv422':'YUY2'}
+            if nvc_decode.AVAILABLE:
+                labels['mjpeg_gpu'] = 'MJPEG · GPU'
+            codecs = list(labels)
+        self._replace_options(self._res_combo, [(f'{w}×{h}', (w,h)) for w,h in sizes], size)
+        self._replace_options(self._fmt_combo, [(labels[c],c) for c in codecs], fmt)
+        self._replace_options(self._fps_combo, [(f'{f:g}', f) for f in rates], fps)
+
+    def _stop_probe(self):
+        if self._probe:
+            proc, self._probe = self._probe, None
+            proc.kill()
+            proc.waitForFinished(1000)
+            proc.deleteLater()
 
     def _select_startup_video_profile(self):
-        """同一張卡沿用上次選擇；首次看見 GC553G2 時套用 4K120 最佳路徑。"""
-        device_name = self._vid_combo.currentData() or ""
-        saved_device = self._settings.value("profile/device", "", type=str)
-        restored = False
-        if saved_device == device_name:
-            w = self._settings.value("profile/width", 0, type=int)
-            h = self._settings.value("profile/height", 0, type=int)
-            fps = self._settings.value("profile/fps", 0, type=int)
-            codec = self._settings.value("profile/codec", "", type=str)
-            restored = (
-                self._set_combo_data(self._res_combo, (w, h)) and
-                self._set_combo_data(self._fps_combo, fps) and
-                self._set_combo_data(self._fmt_combo, codec)
-            )
+        self._stop_probe()
+        self._catalog = []
+        self._attempts = []
+        self._mode_note = ''
+        device = self._vid_combo.currentData() or ''
+        saved = self._read_mode()
+        fields = (self._res_combo, self._fmt_combo, self._fps_combo, self._preset, self._fg)
+        for field in fields:
+            field.setEnabled(bool(device))
+        if not device:
+            self._info.setText('請連接擷取卡，再按「重新掃描」。')
+            return
+        if modes.is_gc553g2(device):
+            default = (modes.Mode(3840,2160,120,'mjpeg_gpu') if nvc_decode.AVAILABLE
+                       else modes.Mode(2560,1440,120,'nv12'))
+            self._choose_mode(saved if saved and (saved.codec != 'mjpeg_gpu' or nvc_decode.AVAILABLE) else default)
+            if not saved or saved.codec == 'mjpeg_gpu':
+                self._attempts = [modes.Mode(3840,2160,60,'nv12'), modes.Mode(1920,1080,60,'nv12')]
+            return
 
-        if not restored and self._is_gc553g2(device_name):
+        # Query only the selected device. Discard late answers after a switch.
+        for field in fields:
+            field.setEnabled(False)
+        proc = self._probe = QProcess(self)
+        def ready(*_):
+            if self._probe is not proc:
+                return
+            self._probe = None
+            found = modes.parse_modes(bytes(proc.readAllStandardError()).decode('utf8','replace'))
+            proc.deleteLater()
+            self._mode_note = '驅動候選模式' if found else '無法列舉，使用手動候選模式'
+            self._catalog = found or modes.manual_modes()
             if nvc_decode.AVAILABLE:
-                self._set_combo_data(self._res_combo, (3840, 2160))
-                self._set_combo_data(self._fps_combo, 120)
-                self._set_combo_data(self._fmt_combo, 'mjpeg_gpu')
-            else:
-                # 沒有 NVDEC 就不要自動選必定跟不上的 4K120 軟解。
-                self._set_combo_data(self._res_combo, (2560, 1440))
-                self._set_combo_data(self._fps_combo, 120)
-                self._set_combo_data(self._fmt_combo, 'nv12')
+                self._catalog.extend([modes.Mode(*m.size,m.fps,'mjpeg_gpu') for m in self._catalog
+                                      if m.codec == 'mjpeg'])
+            first = saved if saved in self._catalog else self._catalog[0]
+            self._choose_mode(first)
+            self._attempts = modes.alternatives(self._catalog, first)
+            for field in fields:
+                field.setEnabled(True)
+            self._restart_capture()
+        proc.finished.connect(ready)
+        proc.errorOccurred.connect(ready)
+        timer = QTimer(proc)
+        timer.setSingleShot(True)
+        timer.timeout.connect(proc.kill)
+        timer.start(5000)
+        proc.start('ffmpeg', ['-hide_banner','-f','dshow','-list_options','true','-i','video='+device])
 
     def _save_video_profile(self, confirmed=False):
-        if self._fmt_combo.currentData() == 'p010' and not confirmed:
+        cap = self._capture
+        if not confirmed or not cap or cap is self._saved_capture or self._probe:
             return
-        device_name = self._vid_combo.currentData() or ""
-        resolution = self._res_combo.currentData()
-        if not device_name or not resolution:
+        if cap.device_name != self._vid_combo.currentData() or self._deferred_capture_action:
             return
-        w, h = resolution
-        self._settings.setValue("video/device", device_name)
-        self._settings.setValue("profile/device", device_name)
-        self._settings.setValue("profile/width", int(w))
-        self._settings.setValue("profile/height", int(h))
-        self._settings.setValue("profile/fps", int(self._fps_combo.currentData() or 60))
-        self._settings.setValue("profile/codec", self._fmt_combo.currentData() or 'nv12')
+        self._saved_capture = cap
+        self._attempts.clear()
+        self._settings.setValue("video/device", cap.device_name)
+        self._settings.setValue("profile/device", cap.device_name)
+        for key, value in (('width',cap.req_w), ('height',cap.req_h), ('fps',cap.req_fps), ('codec',cap.codec)):
+            self._settings.setValue(self._profile_key('video/'+key), value)
+            self._settings.setValue("profile/"+key, value)
 
     def _on_video_device_changed(self):
-        for combo in (self._res_combo, self._fps_combo, self._fmt_combo):
-            combo.blockSignals(True)
-        try:
-            self._select_startup_video_profile()
-        finally:
-            for combo in (self._res_combo, self._fps_combo, self._fmt_combo):
-                combo.blockSignals(False)
+        self._last_sdr = None
+        self._recovery_note = ''
+        self._retry_hdr = None
+        self._confirm_hdr.hide()
+        self._select_startup_video_profile()
         self._select_matching_audio()
-        self._save_video_profile()
         self._restart_capture()
 
+    def _rescan(self):
+        self._populate_video()
+        self._on_video_device_changed()
+
     def _on_video_profile_changed(self):
-        if self._fmt_combo.currentData() == 'p010':
+        self._attempts = []
+        if self._catalog:
+            self._choose_mode(modes.Mode(*self._res_combo.currentData(), self._fps_combo.currentData(),
+                                         self._fmt_combo.currentData()))
+        elif self._fmt_combo.currentData() == 'p010':
             is4k = self._res_combo.currentData()[0] == 3840
-            for combo, value in ((self._res_combo, (3840,2160) if is4k else (2560,1440)),
-                                 (self._fps_combo, 30 if is4k else 60)):
-                combo.blockSignals(True)
-                self._set_combo_data(combo, value)
-                combo.blockSignals(False)
-        self._save_video_profile()
+            self._choose_mode(modes.Mode(3840,2160,30,'p010') if is4k else modes.Mode(2560,1440,60,'p010'))
         self._restart_capture()
 
     def _after_capture_finished(self):
@@ -1556,6 +1670,14 @@ class MainWindow(QMainWindow):
             self._capture.request_stop()
             self._info.setText('正在切換擷取模式…')
             return
+        self._fmt_dims = (0, 0, 0)
+        self._saved_capture = None
+        self._deferred_capture_action = None
+        if self._probe or not dev_name:
+            self._capture = None
+            self._info.setText('正在讀取裝置支援的格式…' if self._probe else '請連接擷取卡，再按「重新掃描」。')
+            return
+        self._info.setText(self._mode_note or '等待訊號…')
         # 切換來源/格式前重置 CUDA-GL 註冊：避免殘留註冊讓下一輪 respec 失敗（1282/黑屏）
         try:
             self._gl.makeCurrent()
@@ -1569,7 +1691,7 @@ class MainWindow(QMainWindow):
         self._set_combo_data(self._fg, target)
         self._fg.blockSignals(False)
         sdr_motion = codec == 'nv12' and target != 'off'
-        self._hdr.configure(min(req_fps, _max_fps(codec, req_w)), self._hdr_mode.currentData() if is_p010 else 'nv12',
+        self._hdr.configure(min(req_fps, _max_fps(codec, req_w, dev_name)), self._hdr_mode.currentData() if is_p010 else 'nv12',
                             target, self._hdr_input.currentData())
         self._gl.setVisible(not (is_p010 or sdr_motion))
         self._hdr.setVisible(is_p010 or sdr_motion)
@@ -1581,7 +1703,8 @@ class MainWindow(QMainWindow):
             self._confirm_hdr.hide()
         self._display_status(bool(self._recovery_note) or (is_p010 and self._telemetry))
         self._hdr_mode.setEnabled(is_p010)
-        self._fg.setEnabled(True)
+        self._fg.setEnabled(codec in ('p010','nv12') or not self._catalog)
+        self._quality.setEnabled(self._fg.isEnabled())
         self._on_delay(self._delay_slider.value())
         self._fps_prev = self._disp_prev = self._disp_count = self._demux_prev = 0
         self._capture = CaptureThread(dev_name, req_w, req_h, req_fps, codec)
@@ -1669,6 +1792,10 @@ class MainWindow(QMainWindow):
         saved_video = self._settings.value("audio/video_device", "", type=str)
         saved_name = self._settings.value("audio/input_name", "", type=str)
         saved_api = self._settings.value("audio/input_api", "", type=str)
+        if self._settings.contains(self._profile_key('audio/name')):
+            saved_name = self._settings.value(self._profile_key('audio/name'), '', type=str)
+            saved_api = self._settings.value(self._profile_key('audio/api'), '', type=str)
+            saved_video = video_name
         if saved_video == video_name:
             for item in self._audio_inputs:
                 if item['name'] == saved_name and item['api'] == saved_api and \
@@ -1694,6 +1821,8 @@ class MainWindow(QMainWindow):
         self._settings.setValue("audio/video_device", self._vid_combo.currentData() or "")
         self._settings.setValue("audio/input_name", item['name'])
         self._settings.setValue("audio/input_api", item['api'])
+        self._settings.setValue(self._profile_key('audio/name'), item['name'])
+        self._settings.setValue(self._profile_key('audio/api'), item['api'])
 
     def _auto_start_audio(self):
         in_idx = self._ain_combo.currentData()
@@ -1761,6 +1890,8 @@ class MainWindow(QMainWindow):
         if cap is not None and not self._deferred_capture_action:
             f = cap.get_latest()
             if f is not None:
+                if cap.codec != 'p010':
+                    self._save_video_profile(confirmed=True)
                 if self._lan is not None and cap.codec != 'mjpeg_gpu':
                     if isinstance(f, tuple) and len(f) == 2:
                         source, arrival = f
@@ -1809,6 +1940,14 @@ class MainWindow(QMainWindow):
     def _update_fps(self):
         cap = self._capture
         if cap is None or self._deferred_capture_action:
+            return
+        if not cap.frames and cap.open_failures:
+            if self._attempts and (cap.open_failures >= 2 or not cap.isRunning()):
+                self._choose_mode(self._attempts.pop(0))
+                self._mode_note = '上一模式未能開啟，正在試下一組設定。'
+                self._restart_capture()
+            else:
+                self._info.setText(cap.last_error)
             return
         now = time.time()
         dt = now - self._fps_t
@@ -1946,6 +2085,11 @@ class MainWindow(QMainWindow):
     def keyPressEvent(self, e):
         key = e.key()
         if key in (Qt.Key_F5, Qt.Key_F6, Qt.Key_F7):
+            if self._probe or not self._vid_combo.currentData():
+                return
+            if not self._fg.isEnabled():
+                self._use_sdr({Qt.Key_F5:'off', Qt.Key_F6:'60', Qt.Key_F7:'120'}[key])
+                return
             self._set_combo_data(self._fg, {Qt.Key_F5:'off', Qt.Key_F6:'60', Qt.Key_F7:'120'}[key])
         elif key == Qt.Key_F8:
             self._telemetry = not self._telemetry
@@ -1989,6 +2133,7 @@ class MainWindow(QMainWindow):
         self._display_status(bool(self._recovery_note or (self._hdr.isVisible() and (self._telemetry or self._hdr.problem))))
 
     def closeEvent(self, e):
+        self._stop_probe()
         self._stop_lan()
         if self._mirror is not None:
             self._mirror.close()

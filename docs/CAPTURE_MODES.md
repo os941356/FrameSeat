@@ -2,6 +2,31 @@
 
 購買擷取卡前，先確認要的是送到螢幕的 HDMI 直通、PC 端每秒收到 120 張 3840×2160 影格，還是播放器補幀後提交 120 張。三者可以同時有不同的解析度、色深與幀率。
 
+## 直接量測 DirectShow 的輸出
+
+```powershell
+python measure_capture.py
+$card = "Live Gamer Ultra 2.1-Video"
+python measure_capture.py --device $card --list
+python measure_capture.py --device $card --size 3840x2160 --fps 120 --format nv12 --out measurements/4k120-nv12.json
+python measure_capture.py --device $card --size 3840x2160 --fps 120 --format mjpeg --out measurements/4k120-mjpeg.json
+```
+
+把 `$card` 換成第一行列出的名稱。先關閉播放器。可用 `--fps 60000/1001` 或 `--fps 59.94`。YUY2 請用 `--format yuyv422`。工具略過開頭 1 秒，預設取 10 秒，使用到達時間計算封包率和間隔分位數。開啟失敗、逾時、格式不符或速率偏差超過 2% 都會回傳非零退出碼。結果只代表 DirectShow，不涵蓋播放器另用的 Media Foundation P010 路徑。
+
+### 2026-12-26 · GC553G2 封包量測
+
+Windows、PyAV 17.0.1，未獨立確認 HDMI 時序及影格內容。下表採 6 秒短測，數字僅反映本次每秒交付的視訊封包。沒有錄製影音。
+
+| 要求 | 協商結果 | 封包／秒 | 封包大小中位數（bytes） |
+|---|---|---:|---:|
+| [4K120 NV12](samples/GC553G2-4k-nv12-120.json) | 開啟失敗 | — | — |
+| [4K120 MJPEG](samples/GC553G2-4k-mjpeg-120.json) | 開啟失敗 | — | — |
+| [4K60 NV12](samples/GC553G2-4k-nv12-60.json) | rawvideo / nv12 | 59.939 | 12,441,600 |
+| [4K60 MJPEG](samples/GC553G2-4k-mjpeg-60.json) | mjpeg / yuvj420p | 59.947 | 875,245 |
+| [1440p120 NV12](samples/GC553G2-1440p-nv12-120.json) | rawvideo / nv12 | 119.997 | 5,529,600 |
+| [1080p60 YUY2](samples/GC553G2-1080p-yuy2-60.json) | rawvideo / yuyv422 | 59.978 | 4,147,200 |
+
 ## 同一張卡的不同結果
 
 以下是 **GC553G2** 的觀察。其他硬體請另行量測。

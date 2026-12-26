@@ -1,0 +1,26 @@
+{
+  "api": "PyAV / DirectShow demux",
+  "requested": {
+    "video_size": "1920x1080",
+    "framerate": "60",
+    "pixel_format": "yuyv422"
+  },
+  "scope": "Packet delivery only. Unique frame rate and bus encoding unknown.",
+  "negotiated": {
+    "width": 1920,
+    "height": 1080,
+    "codec": "rawvideo",
+    "pixel_format": "yuyv422",
+    "nominal_rate": "5000000/83333"
+  },
+  "status": "matched",
+  "seconds": 6.002,
+  "packets": 361,
+  "packets_per_second": 59.978,
+  "bytes_per_packet_median": 4147200,
+  "interval_ms": {
+    "p50": 16.675,
+    "p95": 16.738,
+    "p99": 16.814
+  }
+}

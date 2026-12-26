@@ -1,0 +1,26 @@
+{
+  "api": "PyAV / DirectShow demux",
+  "requested": {
+    "video_size": "2560x1440",
+    "framerate": "120",
+    "pixel_format": "nv12"
+  },
+  "scope": "Packet delivery only. Unique frame rate and bus encoding unknown.",
+  "negotiated": {
+    "width": 2560,
+    "height": 1440,
+    "codec": "rawvideo",
+    "pixel_format": "nv12",
+    "nominal_rate": "10000000/83333"
+  },
+  "status": "matched",
+  "seconds": 6.0,
+  "packets": 721,
+  "packets_per_second": 119.997,
+  "bytes_per_packet_median": 5529600,
+  "interval_ms": {
+    "p50": 8.335,
+    "p95": 8.461,
+    "p99": 8.664
+  }
+}

@@ -4,7 +4,9 @@
 
 A low-latency HDMI capture card player for Windows with measured capture modes, HDR, optional GPU frame generation and browser viewing over LAN.
 
-目前以 **AVerMedia Live Gamer ULTRA 2.1（GC553G2）** 為實測基準。可直接播放原畫、聽 HDMI 音訊，也可在相容的 GPU 上開啟補幀。跨廠牌支援仍在開發中。
+目前以 **AVerMedia Live Gamer ULTRA 2.1（GC553G2）** 為實測基準。可直接播放原畫、聽 HDMI 音訊，也可在相容的 GPU 上開啟補幀。本分支加入通用 DirectShow 模式列舉、分數幀率與 YUY2、UYVY、I420、RGB/BGR 播放。初次選擇其他卡時，優先試接近 1080p60 的模式。依裝置名稱記住最後成功的設定，同名裝置仍無法分開識別。GC553G2 保留既有最佳化和未列舉的 MJPEG 選項。其他品牌仍待實機驗證。
+
+**想知道你的卡能否交付未壓縮 4K120？** 執行 `python measure_capture.py` 找到裝置名稱，再依[實測步驟與六份新樣本](docs/CAPTURE_MODES.md#直接量測-directshow-的輸出)核對要求與協商結果。
 
 ## 這張卡能擷取未壓縮的 4K120 嗎？
 
