@@ -1,0 +1,456 @@
+{
+  "wall_s": 180.01499999995576,
+  "pairs": 7785,
+  "epochs": [
+    {
+      "resolution": [
+        3840,
+        2160
+      ],
+      "source_hz": 30,
+      "warps_per_pair": 3,
+      "pairs": 900,
+      "wall_seconds": 30.01600000000326,
+      "shader_device_init_s": 0.6869999999762513,
+      "gpu_pair_ms": {
+        "p50": 0.359424,
+        "p95": 0.5523919999999998,
+        "p99": 1.4404214400000002
+      },
+      "host_deadline_misses": 0,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 78.0078125,
+          "private_mib": 819.63671875
+        },
+        {
+          "n": 120,
+          "vram_mib": 78.0078125,
+          "private_mib": 851.7421875
+        },
+        {
+          "n": 240,
+          "vram_mib": 78.0078125,
+          "private_mib": 852.0
+        },
+        {
+          "n": 360,
+          "vram_mib": 78.0078125,
+          "private_mib": 851.9921875
+        },
+        {
+          "n": 480,
+          "vram_mib": 78.0078125,
+          "private_mib": 852.09375
+        },
+        {
+          "n": 600,
+          "vram_mib": 78.0078125,
+          "private_mib": 852.0859375
+        },
+        {
+          "n": 720,
+          "vram_mib": 78.0078125,
+          "private_mib": 852.0859375
+        },
+        {
+          "n": 840,
+          "vram_mib": 78.0078125,
+          "private_mib": 852.09375
+        }
+      ]
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "source_hz": 60,
+      "warps_per_pair": 1,
+      "pairs": 1800,
+      "wall_seconds": 30.01600000000326,
+      "shader_device_init_s": 0.9060000000172295,
+      "gpu_pair_ms": {
+        "p50": 0.099616,
+        "p95": 0.10550399999999999,
+        "p99": 0.10819296
+      },
+      "host_deadline_misses": 9,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 40.21484375,
+          "private_mib": 782.7421875
+        },
+        {
+          "n": 120,
+          "vram_mib": 40.21484375,
+          "private_mib": 765.7734375
+        },
+        {
+          "n": 240,
+          "vram_mib": 40.21484375,
+          "private_mib": 737.71875
+        },
+        {
+          "n": 360,
+          "vram_mib": 40.21484375,
+          "private_mib": 705.03515625
+        },
+        {
+          "n": 480,
+          "vram_mib": 40.21484375,
+          "private_mib": 696.21484375
+        },
+        {
+          "n": 600,
+          "vram_mib": 40.21484375,
+          "private_mib": 694.8359375
+        },
+        {
+          "n": 720,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 840,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 960,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1080,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1200,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1320,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1440,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1560,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        },
+        {
+          "n": 1680,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.328125
+        }
+      ]
+    },
+    {
+      "resolution": [
+        3840,
+        2160
+      ],
+      "source_hz": 30,
+      "warps_per_pair": 3,
+      "pairs": 900,
+      "wall_seconds": 30.01600000000326,
+      "shader_device_init_s": 0.6719999999622814,
+      "gpu_pair_ms": {
+        "p50": 0.349376,
+        "p95": 0.37974879999999994,
+        "p99": 0.6462287999999999
+      },
+      "host_deadline_misses": 0,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 78.0078125,
+          "private_mib": 833.69921875
+        },
+        {
+          "n": 120,
+          "vram_mib": 78.0078125,
+          "private_mib": 861.4921875
+        },
+        {
+          "n": 240,
+          "vram_mib": 78.0078125,
+          "private_mib": 861.48828125
+        },
+        {
+          "n": 360,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.8359375
+        },
+        {
+          "n": 480,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.8359375
+        },
+        {
+          "n": 600,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.83984375
+        },
+        {
+          "n": 720,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.8359375
+        },
+        {
+          "n": 840,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.83984375
+        }
+      ]
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "source_hz": 60,
+      "warps_per_pair": 1,
+      "pairs": 1799,
+      "wall_seconds": 30.0,
+      "shader_device_init_s": 0.7660000000032596,
+      "gpu_pair_ms": {
+        "p50": 0.089184,
+        "p95": 0.0977376,
+        "p99": 0.107648
+      },
+      "host_deadline_misses": 15,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 40.21484375,
+          "private_mib": 785.3671875
+        },
+        {
+          "n": 120,
+          "vram_mib": 40.21484375,
+          "private_mib": 785.3671875
+        },
+        {
+          "n": 240,
+          "vram_mib": 40.21484375,
+          "private_mib": 738.87890625
+        },
+        {
+          "n": 360,
+          "vram_mib": 40.21484375,
+          "private_mib": 696.5625
+        },
+        {
+          "n": 480,
+          "vram_mib": 40.21484375,
+          "private_mib": 696.5625
+        },
+        {
+          "n": 600,
+          "vram_mib": 40.21484375,
+          "private_mib": 695.18359375
+        },
+        {
+          "n": 720,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 840,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 960,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1080,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1200,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1320,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1440,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1560,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        },
+        {
+          "n": 1680,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.69140625
+        }
+      ]
+    },
+    {
+      "resolution": [
+        3840,
+        2160
+      ],
+      "source_hz": 30,
+      "warps_per_pair": 3,
+      "pairs": 900,
+      "wall_seconds": 30.01600000000326,
+      "shader_device_init_s": 0.6870000000344589,
+      "gpu_pair_ms": {
+        "p50": 0.36252799999999996,
+        "p95": 0.3963599999999998,
+        "p99": 0.60640576
+      },
+      "host_deadline_misses": 0,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 78.0078125,
+          "private_mib": 837.95703125
+        },
+        {
+          "n": 120,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.44921875
+        },
+        {
+          "n": 240,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.69921875
+        },
+        {
+          "n": 360,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.6640625
+        },
+        {
+          "n": 480,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.6640625
+        },
+        {
+          "n": 600,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.6640625
+        },
+        {
+          "n": 720,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.6640625
+        },
+        {
+          "n": 840,
+          "vram_mib": 78.0078125,
+          "private_mib": 854.6640625
+        }
+      ]
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "source_hz": 60,
+      "warps_per_pair": 1,
+      "pairs": 1486,
+      "wall_seconds": 24.780999999959022,
+      "shader_device_init_s": 0.6720000000204891,
+      "gpu_pair_ms": {
+        "p50": 0.09808,
+        "p95": 0.10611200000000001,
+        "p99": 0.1079088
+      },
+      "host_deadline_misses": 9,
+      "memory_samples": [
+        {
+          "n": 0,
+          "vram_mib": 40.21484375,
+          "private_mib": 784.33203125
+        },
+        {
+          "n": 120,
+          "vram_mib": 40.21484375,
+          "private_mib": 784.33203125
+        },
+        {
+          "n": 240,
+          "vram_mib": 40.21484375,
+          "private_mib": 715.71484375
+        },
+        {
+          "n": 360,
+          "vram_mib": 40.21484375,
+          "private_mib": 697.33984375
+        },
+        {
+          "n": 480,
+          "vram_mib": 40.21484375,
+          "private_mib": 694.31640625
+        },
+        {
+          "n": 600,
+          "vram_mib": 40.21484375,
+          "private_mib": 694.31640625
+        },
+        {
+          "n": 720,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 840,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 960,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 1080,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 1200,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 1320,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        },
+        {
+          "n": 1440,
+          "vram_mib": 40.21484375,
+          "private_mib": 693.14453125
+        }
+      ]
+    }
+  ],
+  "note": "D3D11 device re-created every epoch. CPU upload of two 10-bit luma frames per pair. Periodic staging readbacks and query waits are diagnostic-only. No UV/PQ conversion or display Present in this exercise; OS scheduling or readbacks can miss host deadlines. Local VRAM is process usage from DXGIAdapter3; private memory is process private bytes."
+}

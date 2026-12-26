@@ -1,0 +1,4960 @@
+{
+  "pixels": {
+    "native": {
+      "state": "HDR10/PQ BT.2020 (RGB10A2)",
+      "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+      "samples": [
+        {
+          "name": "ramp_0",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1",
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_2",
+          "full": false,
+          "expected": [
+            2,
+            2,
+            2
+          ],
+          "actual": [
+            2,
+            2,
+            2
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_3",
+          "full": false,
+          "expected": [
+            4,
+            4,
+            4
+          ],
+          "actual": [
+            3,
+            3,
+            3
+          ],
+          "error": 1
+        },
+        {
+          "name": "ramp_6",
+          "full": false,
+          "expected": [
+            6,
+            6,
+            6
+          ],
+          "actual": [
+            6,
+            6,
+            6
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_12",
+          "full": false,
+          "expected": [
+            12,
+            12,
+            12
+          ],
+          "actual": [
+            12,
+            12,
+            12
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_20",
+          "full": false,
+          "expected": [
+            20,
+            20,
+            20
+          ],
+          "actual": [
+            20,
+            20,
+            20
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_37",
+          "full": false,
+          "expected": [
+            37,
+            37,
+            37
+          ],
+          "actual": [
+            37,
+            37,
+            37
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_64",
+          "full": false,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_128",
+          "full": false,
+          "expected": [
+            128,
+            128,
+            128
+          ],
+          "actual": [
+            128,
+            128,
+            128
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_256",
+          "full": false,
+          "expected": [
+            256,
+            256,
+            256
+          ],
+          "actual": [
+            256,
+            256,
+            256
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_512",
+          "full": false,
+          "expected": [
+            512,
+            512,
+            512
+          ],
+          "actual": [
+            511,
+            511,
+            511
+          ],
+          "error": 1
+        },
+        {
+          "name": "ramp_768",
+          "full": false,
+          "expected": [
+            768,
+            768,
+            768
+          ],
+          "actual": [
+            768,
+            768,
+            768
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1023",
+          "full": false,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "0_nits",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.005_nits",
+          "full": false,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.1_nits",
+          "full": false,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "1_nits",
+          "full": false,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "10_nits",
+          "full": false,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "100_nits",
+          "full": false,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "203_nits",
+          "full": false,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "400_nits",
+          "full": false,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "1000_nits",
+          "full": false,
+          "expected": [
+            770,
+            770,
+            770
+          ],
+          "actual": [
+            770,
+            770,
+            770
+          ],
+          "error": 0
+        },
+        {
+          "name": "4000_nits",
+          "full": false,
+          "expected": [
+            924,
+            924,
+            924
+          ],
+          "actual": [
+            924,
+            924,
+            924
+          ],
+          "error": 0
+        },
+        {
+          "name": "10000_nits",
+          "full": false,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "red",
+          "full": false,
+          "expected": [
+            667,
+            154,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            153
+          ],
+          "error": 1
+        },
+        {
+          "name": "green",
+          "full": false,
+          "expected": [
+            154,
+            668,
+            154
+          ],
+          "actual": [
+            154,
+            668,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "blue",
+          "full": false,
+          "expected": [
+            153,
+            153,
+            667
+          ],
+          "actual": [
+            153,
+            153,
+            667
+          ],
+          "error": 0
+        },
+        {
+          "name": "orange",
+          "full": false,
+          "expected": [
+            729,
+            530,
+            307
+          ],
+          "actual": [
+            729,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "cyan",
+          "full": false,
+          "expected": [
+            154,
+            667,
+            668
+          ],
+          "actual": [
+            154,
+            667,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            770,
+            770,
+            770
+          ],
+          "actual": [
+            770,
+            770,
+            770
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            924,
+            924,
+            924
+          ],
+          "actual": [
+            924,
+            924,
+            924
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            667,
+            154,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            153
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            154,
+            668,
+            154
+          ],
+          "actual": [
+            154,
+            668,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            667
+          ],
+          "actual": [
+            153,
+            153,
+            667
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            729,
+            530,
+            307
+          ],
+          "actual": [
+            729,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            154,
+            667,
+            668
+          ],
+          "actual": [
+            154,
+            667,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            770,
+            770,
+            770
+          ],
+          "actual": [
+            770,
+            770,
+            770
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            924,
+            924,
+            924
+          ],
+          "actual": [
+            924,
+            924,
+            924
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            667,
+            154,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            153
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            154,
+            668,
+            154
+          ],
+          "actual": [
+            154,
+            668,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            667
+          ],
+          "actual": [
+            153,
+            153,
+            667
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            729,
+            530,
+            307
+          ],
+          "actual": [
+            729,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            154,
+            667,
+            668
+          ],
+          "actual": [
+            154,
+            667,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            770,
+            770,
+            770
+          ],
+          "actual": [
+            770,
+            770,
+            770
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            924,
+            924,
+            924
+          ],
+          "actual": [
+            924,
+            924,
+            924
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            667,
+            154,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            153
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            154,
+            668,
+            154
+          ],
+          "actual": [
+            154,
+            668,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            153,
+            153,
+            667
+          ],
+          "actual": [
+            153,
+            153,
+            667
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            729,
+            530,
+            307
+          ],
+          "actual": [
+            729,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            154,
+            667,
+            668
+          ],
+          "actual": [
+            154,
+            667,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_0",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1",
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_2",
+          "full": true,
+          "expected": [
+            2,
+            2,
+            2
+          ],
+          "actual": [
+            2,
+            2,
+            2
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_3",
+          "full": true,
+          "expected": [
+            3,
+            3,
+            3
+          ],
+          "actual": [
+            3,
+            3,
+            3
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_6",
+          "full": true,
+          "expected": [
+            6,
+            6,
+            6
+          ],
+          "actual": [
+            6,
+            6,
+            6
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_12",
+          "full": true,
+          "expected": [
+            12,
+            12,
+            12
+          ],
+          "actual": [
+            12,
+            12,
+            12
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_20",
+          "full": true,
+          "expected": [
+            20,
+            20,
+            20
+          ],
+          "actual": [
+            20,
+            20,
+            20
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_37",
+          "full": true,
+          "expected": [
+            37,
+            37,
+            37
+          ],
+          "actual": [
+            37,
+            37,
+            37
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_64",
+          "full": true,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_128",
+          "full": true,
+          "expected": [
+            128,
+            128,
+            128
+          ],
+          "actual": [
+            128,
+            128,
+            128
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_256",
+          "full": true,
+          "expected": [
+            256,
+            256,
+            256
+          ],
+          "actual": [
+            256,
+            256,
+            256
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_512",
+          "full": true,
+          "expected": [
+            512,
+            512,
+            512
+          ],
+          "actual": [
+            512,
+            512,
+            512
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_768",
+          "full": true,
+          "expected": [
+            768,
+            768,
+            768
+          ],
+          "actual": [
+            768,
+            768,
+            768
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1023",
+          "full": true,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "0_nits",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.005_nits",
+          "full": true,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.1_nits",
+          "full": true,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "1_nits",
+          "full": true,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "10_nits",
+          "full": true,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "100_nits",
+          "full": true,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "203_nits",
+          "full": true,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "400_nits",
+          "full": true,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "1000_nits",
+          "full": true,
+          "expected": [
+            769,
+            769,
+            769
+          ],
+          "actual": [
+            769,
+            769,
+            769
+          ],
+          "error": 0
+        },
+        {
+          "name": "4000_nits",
+          "full": true,
+          "expected": [
+            923,
+            923,
+            923
+          ],
+          "actual": [
+            923,
+            923,
+            923
+          ],
+          "error": 0
+        },
+        {
+          "name": "10000_nits",
+          "full": true,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "red",
+          "full": true,
+          "expected": [
+            667,
+            153,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "green",
+          "full": true,
+          "expected": [
+            154,
+            667,
+            154
+          ],
+          "actual": [
+            154,
+            667,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "blue",
+          "full": true,
+          "expected": [
+            153,
+            154,
+            668
+          ],
+          "actual": [
+            153,
+            154,
+            667
+          ],
+          "error": 1
+        },
+        {
+          "name": "orange",
+          "full": true,
+          "expected": [
+            730,
+            530,
+            307
+          ],
+          "actual": [
+            730,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "cyan",
+          "full": true,
+          "expected": [
+            154,
+            668,
+            668
+          ],
+          "actual": [
+            154,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            769,
+            769,
+            769
+          ],
+          "actual": [
+            769,
+            769,
+            769
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            923,
+            923,
+            923
+          ],
+          "actual": [
+            923,
+            923,
+            923
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            667,
+            153,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            152
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            154,
+            667,
+            154
+          ],
+          "actual": [
+            154,
+            667,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            153,
+            154,
+            668
+          ],
+          "actual": [
+            153,
+            154,
+            667
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_orange",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            730,
+            530,
+            307
+          ],
+          "actual": [
+            730,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            154,
+            668,
+            668
+          ],
+          "actual": [
+            154,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            769,
+            769,
+            769
+          ],
+          "actual": [
+            769,
+            769,
+            769
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            923,
+            923,
+            923
+          ],
+          "actual": [
+            923,
+            923,
+            923
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            667,
+            153,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            152
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            154,
+            667,
+            154
+          ],
+          "actual": [
+            154,
+            667,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            153,
+            154,
+            668
+          ],
+          "actual": [
+            153,
+            154,
+            667
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_orange",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            730,
+            530,
+            307
+          ],
+          "actual": [
+            730,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            154,
+            668,
+            668
+          ],
+          "actual": [
+            154,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            15,
+            15,
+            15
+          ],
+          "actual": [
+            15,
+            15,
+            15
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            64,
+            64,
+            64
+          ],
+          "actual": [
+            64,
+            64,
+            64
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            153,
+            153,
+            153
+          ],
+          "actual": [
+            153,
+            153,
+            153
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            307,
+            307,
+            307
+          ],
+          "actual": [
+            307,
+            307,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            520,
+            520,
+            520
+          ],
+          "actual": [
+            520,
+            520,
+            520
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            594,
+            594,
+            594
+          ],
+          "actual": [
+            594,
+            594,
+            594
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            668,
+            668,
+            668
+          ],
+          "actual": [
+            668,
+            668,
+            668
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            769,
+            769,
+            769
+          ],
+          "actual": [
+            769,
+            769,
+            769
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            923,
+            923,
+            923
+          ],
+          "actual": [
+            923,
+            923,
+            923
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1023,
+            1023,
+            1023
+          ],
+          "actual": [
+            1023,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            667,
+            153,
+            153
+          ],
+          "actual": [
+            667,
+            153,
+            152
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_green",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            154,
+            667,
+            154
+          ],
+          "actual": [
+            154,
+            667,
+            154
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            153,
+            154,
+            668
+          ],
+          "actual": [
+            153,
+            154,
+            667
+          ],
+          "error": 1
+        },
+        {
+          "name": "static_orange",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            730,
+            530,
+            307
+          ],
+          "actual": [
+            730,
+            530,
+            307
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            154,
+            668,
+            668
+          ],
+          "actual": [
+            154,
+            668,
+            668
+          ],
+          "error": 0
+        }
+      ],
+      "max_rgb10_error": 1,
+      "chroma_edges": {
+        "1": {
+          "pixels": 25,
+          "max_rgb10_error": 0
+        },
+        "5": {
+          "pixels": 50,
+          "max_rgb10_error": 1
+        },
+        "3": {
+          "pixels": 50,
+          "max_rgb10_error": 1
+        },
+        "7": {
+          "pixels": 50,
+          "max_rgb10_error": 1
+        },
+        "6": {
+          "pixels": 50,
+          "max_rgb10_error": 1
+        },
+        "0": {
+          "pixels": 50,
+          "max_rgb10_error": 1
+        }
+      },
+      "status": "PASS"
+    },
+    "sdr": {
+      "state": "SDR tone mapped (selected)",
+      "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+      "samples": [
+        {
+          "name": "ramp_0",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_2",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_3",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_6",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_12",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_20",
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_37",
+          "full": false,
+          "expected": [
+            4,
+            4,
+            4
+          ],
+          "actual": [
+            4,
+            4,
+            4
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_64",
+          "full": false,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_128",
+          "full": false,
+          "expected": [
+            72,
+            72,
+            72
+          ],
+          "actual": [
+            72,
+            72,
+            72
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_256",
+          "full": false,
+          "expected": [
+            251,
+            251,
+            251
+          ],
+          "actual": [
+            251,
+            251,
+            251
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_512",
+          "full": false,
+          "expected": [
+            739,
+            739,
+            739
+          ],
+          "actual": [
+            738,
+            738,
+            738
+          ],
+          "error": 1
+        },
+        {
+          "name": "ramp_768",
+          "full": false,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1023",
+          "full": false,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "0_nits",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.005_nits",
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.1_nits",
+          "full": false,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "1_nits",
+          "full": false,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "10_nits",
+          "full": false,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "100_nits",
+          "full": false,
+          "expected": [
+            752,
+            752,
+            752
+          ],
+          "actual": [
+            752,
+            752,
+            752
+          ],
+          "error": 0
+        },
+        {
+          "name": "203_nits",
+          "full": false,
+          "expected": [
+            858,
+            858,
+            858
+          ],
+          "actual": [
+            858,
+            858,
+            858
+          ],
+          "error": 0
+        },
+        {
+          "name": "400_nits",
+          "full": false,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "1000_nits",
+          "full": false,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "4000_nits",
+          "full": false,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "10000_nits",
+          "full": false,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "red",
+          "full": false,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "green",
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "blue",
+          "full": false,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "orange",
+          "full": false,
+          "expected": [
+            1023,
+            368,
+            0
+          ],
+          "actual": [
+            1023,
+            368,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "cyan",
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            752,
+            752,
+            752
+          ],
+          "actual": [
+            752,
+            752,
+            752
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            858,
+            858,
+            858
+          ],
+          "actual": [
+            858,
+            858,
+            858
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            1023,
+            368,
+            0
+          ],
+          "actual": [
+            1023,
+            368,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.25,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            752,
+            752,
+            752
+          ],
+          "actual": [
+            752,
+            752,
+            752
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            858,
+            858,
+            858
+          ],
+          "actual": [
+            858,
+            858,
+            858
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            1023,
+            368,
+            0
+          ],
+          "actual": [
+            1023,
+            368,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.5,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            752,
+            752,
+            752
+          ],
+          "actual": [
+            752,
+            752,
+            752
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            858,
+            858,
+            858
+          ],
+          "actual": [
+            858,
+            858,
+            858
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            1023,
+            368,
+            0
+          ],
+          "actual": [
+            1023,
+            368,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.75,
+          "full": false,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_0",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_2",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_3",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_6",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_12",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_20",
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_37",
+          "full": true,
+          "expected": [
+            4,
+            4,
+            4
+          ],
+          "actual": [
+            4,
+            4,
+            4
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_64",
+          "full": true,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_128",
+          "full": true,
+          "expected": [
+            71,
+            71,
+            71
+          ],
+          "actual": [
+            71,
+            71,
+            71
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_256",
+          "full": true,
+          "expected": [
+            251,
+            251,
+            251
+          ],
+          "actual": [
+            251,
+            251,
+            251
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_512",
+          "full": true,
+          "expected": [
+            739,
+            739,
+            739
+          ],
+          "actual": [
+            739,
+            739,
+            739
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_768",
+          "full": true,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "ramp_1023",
+          "full": true,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "0_nits",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.005_nits",
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "0.1_nits",
+          "full": true,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "1_nits",
+          "full": true,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "10_nits",
+          "full": true,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "100_nits",
+          "full": true,
+          "expected": [
+            753,
+            753,
+            753
+          ],
+          "actual": [
+            753,
+            753,
+            753
+          ],
+          "error": 0
+        },
+        {
+          "name": "203_nits",
+          "full": true,
+          "expected": [
+            857,
+            857,
+            857
+          ],
+          "actual": [
+            857,
+            857,
+            857
+          ],
+          "error": 0
+        },
+        {
+          "name": "400_nits",
+          "full": true,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "1000_nits",
+          "full": true,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "4000_nits",
+          "full": true,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "10000_nits",
+          "full": true,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "red",
+          "full": true,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "green",
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "blue",
+          "full": true,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "orange",
+          "full": true,
+          "expected": [
+            1023,
+            363,
+            0
+          ],
+          "actual": [
+            1023,
+            363,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "cyan",
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            753,
+            753,
+            753
+          ],
+          "actual": [
+            753,
+            753,
+            753
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            857,
+            857,
+            857
+          ],
+          "actual": [
+            857,
+            857,
+            857
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            1023,
+            363,
+            0
+          ],
+          "actual": [
+            1023,
+            363,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.25,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            753,
+            753,
+            753
+          ],
+          "actual": [
+            753,
+            753,
+            753
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            857,
+            857,
+            857
+          ],
+          "actual": [
+            857,
+            857,
+            857
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            1023,
+            363,
+            0
+          ],
+          "actual": [
+            1023,
+            363,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.5,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.005_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_0.1_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            13,
+            13,
+            13
+          ],
+          "actual": [
+            13,
+            13,
+            13
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            101,
+            101,
+            101
+          ],
+          "actual": [
+            101,
+            101,
+            101
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            342,
+            342,
+            342
+          ],
+          "actual": [
+            342,
+            342,
+            342
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_100_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            753,
+            753,
+            753
+          ],
+          "actual": [
+            753,
+            753,
+            753
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_203_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            857,
+            857,
+            857
+          ],
+          "actual": [
+            857,
+            857,
+            857
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_400_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            927,
+            927,
+            927
+          ],
+          "actual": [
+            927,
+            927,
+            927
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_1000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            981,
+            981,
+            981
+          ],
+          "actual": [
+            981,
+            981,
+            981
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_4000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1012,
+            1012,
+            1012
+          ],
+          "actual": [
+            1012,
+            1012,
+            1012
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_10000_nits",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1019,
+            1019,
+            1019
+          ],
+          "actual": [
+            1019,
+            1019,
+            1019
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_red",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1023,
+            0,
+            0
+          ],
+          "actual": [
+            1023,
+            0,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_green",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            0
+          ],
+          "actual": [
+            0,
+            1023,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_blue",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            0,
+            0,
+            1023
+          ],
+          "actual": [
+            0,
+            0,
+            1023
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_orange",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            1023,
+            363,
+            0
+          ],
+          "actual": [
+            1023,
+            363,
+            0
+          ],
+          "error": 0
+        },
+        {
+          "name": "static_cyan",
+          "t": 0.75,
+          "full": true,
+          "expected": [
+            0,
+            1023,
+            1023
+          ],
+          "actual": [
+            0,
+            1023,
+            1023
+          ],
+          "error": 0
+        }
+      ],
+      "max_rgb10_error": 1,
+      "chroma_edges": {
+        "1": {
+          "pixels": 25,
+          "max_rgb10_error": 0
+        },
+        "5": {
+          "pixels": 50,
+          "max_rgb10_error": 0
+        },
+        "3": {
+          "pixels": 50,
+          "max_rgb10_error": 0
+        },
+        "7": {
+          "pixels": 50,
+          "max_rgb10_error": 0
+        },
+        "6": {
+          "pixels": 50,
+          "max_rgb10_error": 0
+        },
+        "0": {
+          "pixels": 50,
+          "max_rgb10_error": 0
+        }
+      },
+      "status": "PASS"
+    }
+  },
+  "displays": [
+    {
+      "qt_name": "AORUS FO32U2P",
+      "qt_model": "AORUS FO32U2P",
+      "backend": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+      "auto": "HDR10/PQ BT.2020 (RGB10A2)",
+      "explicit_native": "HDR10/PQ BT.2020 (RGB10A2)"
+    },
+    {
+      "qt_name": "MAG 272Q X50",
+      "qt_model": "MAG 272Q X50",
+      "backend": "\\\\.\\DISPLAY1 colorspace=12 outputBits=10 minNits=0.0003 maxNits=541.72 fullFrameNits=329.17",
+      "auto": "HDR10/PQ BT.2020 (RGB10A2)",
+      "explicit_native": "HDR10/PQ BT.2020 (RGB10A2)"
+    }
+  ]
+}

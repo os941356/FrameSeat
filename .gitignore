@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 本機執行產物 / 暫存
+_run.log
+_run.err
+_*.py
+*.log
+
+# Claude Code 個人設定（專案共用設定可留，個人覆寫不上版）
+.claude/settings.local.json
+
+# OS / 編輯器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Local notes, settings, extra captures and generated diagnostics
+/AGENTS.md
+/CLAUDE.md
+/.claude/
+.env
+.env.*
+/measurements/
+/artifacts/
+/build/
+/dist/
+*.pdb
+*.obj
+*.lib
+*.exp
+*.dll
+!/native/gc553_hdr.dll
+# Only explicitly reviewed historical data are tracked.
+/results/
+/evidence/
+/native/renderer_*.json
+/native/*.p010

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameSeat 內網直播</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101115;color:#eee;font:15px system-ui,sans-serif}
+main{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:black}
+canvas,video{width:100%;height:100%;object-fit:contain}
+footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#17191d;padding:10px 16px}
+strong{font-size:16px}output{flex:1;color:#bcc5cf;font-variant-numeric:tabular-nums}
+button,select{color:#fff;background:#30343b;border:1px solid #515864;border-radius:6px;padding:8px 14px;cursor:pointer}
+:focus-visible{outline:2px solid #88c7ff}
+main:fullscreen,main.immersive{grid-template-rows:1fr}
+main:fullscreen footer,main.immersive footer{display:none}
+main.immersive{position:fixed;inset:0;z-index:10}
+@media(display-mode:fullscreen){main{grid-template-rows:1fr}footer{display:none}}
+</style>
+<main><canvas width="1280" height="720" aria-label="遊戲直播"></canvas><video muted playsinline autoplay hidden aria-label="補幀直播"></video><footer>
+<strong>FrameSeat 直播</strong><output>連線中…</output>
+<label>畫質 <select id="quality"><option value="auto" selected>自動</option><option value="720">720p</option><option value="smooth">1080p60 補幀</option><option value="1080">1080p 原畫</option><option value="1440">1440p</option><option value="2160">4K（2160p）</option></select></label>
+<button id="sound" type="button">開啟聲音</button><button id="full" type="button">全螢幕</button>
+</footer></main>
+<script>
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d', {alpha:false});
+const status = document.querySelector('output'), sound = document.querySelector('#sound');
+let socket, audio, audible = false, nextAudio = 0, timer, retry;
+let painted = 0, lastFrame = 0, fps = 0, estimate = NaN, audioBlocks = 0;
+const quality = document.querySelector('#quality'), main = document.querySelector('main');
+const heights = [720, 1080, 1440, 2160];
+function screenHeight() {
+  const pixels = Math.round(Math.min(screen.width, screen.height) * (window.devicePixelRatio || 1));
+  return heights.filter(h => h <= pixels).pop() || 720;
+}
+let autoHeight = screenHeight(), changedAt = performance.now();
+try {
+  const saved = new URL(location.href).searchParams.get('quality') || localStorage.getItem('gc553-height');
+  if ([...quality.options].some(o => o.value === saved)) quality.value = saved;
+} catch {}
+function reconnect() {
+  clearInterval(timer); clearTimeout(retry); socket?.close(); connect();
+}
+const video = document.querySelector('video'), avcType = 'video/mp4; codecs="avc1.42C02A"';
+let avcFailed = false, releaseVideo = () => {};
+function connect() {
+  releaseVideo();
+  const url = new URL('live', location.href);
+  quality.options[0].textContent = '自動（'+autoHeight+'p）';
+  const smooth = quality.value === 'smooth' || (quality.value === 'auto' && autoHeight === 1080);
+  url.searchParams.set('height', smooth ? 1080 : quality.value === 'auto' ? autoHeight : quality.value);
+  if (smooth) url.searchParams.set('mode','smooth');
+  const useAvc = smooth && !avcFailed && window.MediaSource?.isTypeSupported(avcType) &&
+                 typeof video.requestVideoFrameCallback === 'function';
+  if (useAvc) url.searchParams.set('codec','avc');
+  const ws = new WebSocket(url.href.replace(/^http/, 'ws'));
+  socket = ws;
+  ws.binaryType = 'arraybuffer';
+  let ping = 0, best = Infinity, offset = NaN, last = performance.now(), count = 0;
+  let drawing = false, pendingVideo = null;
+  let sourceFps = 0, streamFps = 0, generatedFps = 0, slowWindows = 0, healthyWindows = 0;
+  function request(kind) { if (ws.readyState === WebSocket.OPEN) ws.send(kind); }
+  function paintedFrame(width,height,stamp) {
+    lastFrame = performance.now(); painted++; count++;
+    estimate = lastFrame + offset - stamp;
+    if (lastFrame-last >= 1000) {
+      fps = Math.round(count*1000 / Math.max(1,lastFrame-last));
+      const delay = Number.isFinite(estimate) ? ' · 擷取至繪製約 '+Math.max(0,Math.round(estimate))+' ms' : '';
+      const motion = smooth && streamFps ? ' / 串流 '+streamFps+'（補幀 '+generatedFps+'）' : '';
+      status.textContent = width+'×'+height+' · 播放 '+fps+' fps'+motion+(sourceFps?' / 擷取 '+sourceFps+' fps':'')+delay;
+      last = lastFrame; count = 0;
+      if (quality.value === 'auto' && sourceFps && !document.hidden) {
+        const target = Math.min(60, streamFps || sourceFps), level = heights.indexOf(autoHeight);
+        slowWindows = fps < target * .9 ? slowWindows + 1 : 0;
+        healthyWindows = fps >= target * .96 ? healthyWindows + 1 : 0;
+        let next = Math.min(screenHeight(), autoHeight);
+        if (slowWindows >= 3 && level > 0) next = Math.min(next, heights[level-1]);
+        else if (healthyWindows >= 30 && lastFrame-changedAt > 60000 && autoHeight < screenHeight())
+          next = heights[level+1];
+        if (next !== autoHeight) {
+          autoHeight = next; changedAt = lastFrame; reconnect(); return;
+        }
+      }
+    }
+  }
+  function sync() { ping = performance.now(); request('p'); request('s'); if (fps) request('fps:'+fps); }
+  let receiveAvc;
+  canvas.hidden = !!useAvc; video.hidden = !useAvc;
+  if (useAvc) {
+    const media = new MediaSource(), objectUrl = URL.createObjectURL(media);
+    const fragments = [], stamps = [];
+    let buffer, origin, callback, trimAt = 0;
+    const fail = () => {
+      if (socket !== ws || !ws || avcFailed) return;
+      avcFailed = true; reconnect();
+    };
+    function append() {
+      if (!buffer || buffer.updating || socket !== ws) return;
+      try {
+        if (video.currentTime - trimAt > 6) {
+          trimAt = video.currentTime; buffer.remove(0, trimAt-3); return;
+        }
+        if (fragments.length) {
+          const item = fragments.shift();
+          if (item.firstPts !== undefined) buffer.timestampOffset = -item.firstPts;
+          buffer.appendBuffer(item.bytes);
+          if (!item.init) request('v');
+        }
+      } catch { fail(); }
+    }
+    media.addEventListener('sourceopen', () => {
+      if (socket !== ws) return;
+      try {
+        buffer = media.addSourceBuffer(avcType);
+        buffer.addEventListener('error',fail);
+        buffer.addEventListener('updateend', () => {
+          if (socket !== ws) return;
+          if (buffer.buffered.length) {
+            const end = buffer.buffered.end(buffer.buffered.length-1);
+            const lead = end - video.currentTime;
+            if (lead > .32) video.currentTime = Math.max(0,end-.07);
+            else if (lead > .075) video.playbackRate = 1.05;
+            else if (lead < .05) video.playbackRate = 1;
+          }
+          append();
+        });
+        append();
+      } catch { fail(); }
+    }, {once:true});
+    receiveAvc = (data, tag) => {
+      if (tag === 70) { fail(); return; }
+      if (tag === 73) fragments.push({bytes:new Uint8Array(data,1),init:true});
+      else {
+        const view = new DataView(data), pts = view.getFloat64(9,true), first = origin === undefined;
+        if (first) origin = pts;
+        stamps.push([pts-origin, view.getFloat64(1,true)]);
+        if (stamps.length > 120) stamps.shift();
+        fragments.push({bytes:new Uint8Array(data,17),firstPts:first ? pts : undefined});
+      }
+      append();
+    };
+    function presented(now, meta) {
+      if (socket !== ws) return;
+      while (stamps.length > 1 && stamps[1][0] <= meta.mediaTime + .001) stamps.shift();
+      paintedFrame(meta.width,meta.height,stamps[0]?.[1] ?? NaN);
+      if (socket === ws) callback = video.requestVideoFrameCallback(presented);
+    }
+    video.addEventListener('error',fail);
+    video.src = objectUrl;
+    callback = video.requestVideoFrameCallback(presented);
+    releaseVideo = () => {
+      video.removeEventListener('error',fail);
+      video.cancelVideoFrameCallback(callback); video.removeAttribute('src'); video.load();
+      URL.revokeObjectURL(objectUrl); releaseVideo = () => {};
+    };
+  }
+  ws.onopen = () => {
+    status.textContent = '已連線，等待遊戲影像…';
+    lastFrame = 0; fps = 0; estimate = NaN;
+    sync(); request('v'); if (audible) request('a');
+    timer = setInterval(() => {
+      if (!lastFrame || performance.now() - lastFrame > 2000) status.textContent = '已連線，等待遊戲影像…';
+      sync();
+    }, 2000);
+  };
+  ws.onmessage = async ({data}) => {
+    if (socket !== ws) return;
+    const now = performance.now();
+    if (typeof data === 'string') {
+      if (data.startsWith('s:')) { sourceFps = Number(data.slice(2)); return; }
+      if (data.startsWith('r:')) {
+        [streamFps, generatedFps] = data.slice(2).split(',').map(Number); return;
+      }
+      const rtt = now - ping;
+      if (rtt < best) { best = rtt; offset = Number(data) - (now + ping) / 2; }
+      return;
+    }
+    const view = new DataView(data);
+    if (view.getUint8(0) === 65) {
+      if (!audible) return;
+      const channels = view.getUint8(1), pcm = new Int16Array(data, 2);
+      const buf = audio.createBuffer(channels, pcm.length / channels, 48000);
+      for (let ch=0; ch<channels; ch++) {
+        const out = buf.getChannelData(ch);
+        for (let i=0; i<out.length; i++) out[i] = pcm[i*channels+ch] / 32768;
+      }
+      const t = audio.currentTime;
+      const lead = useAvc && Number.isFinite(estimate) ? Math.max(.025, Math.min(.24,estimate/1000-.015)) : .025;
+      if (nextAudio < t || nextAudio > t+lead+.1 || nextAudio < t+lead-.06) nextAudio = t+lead;
+      const src = audio.createBufferSource(); src.buffer = buf; src.connect(audio.destination);
+      src.start(nextAudio); nextAudio += buf.duration; audioBlocks++; request('a'); return;
+    }
+    if (useAvc && view.getUint8(0) === 86) { receiveAvc(data,70); return; }
+    if (useAvc && [68,70,73,75].includes(view.getUint8(0))) {
+      receiveAvc(data,view.getUint8(0)); return;
+    }
+    // Overlap the next LAN transfer with decoding. Keep at most one pending JPEG.
+    pendingVideo = data;
+    if (drawing) return;
+    drawing = true;
+    try {
+      while (pendingVideo && ws === socket && ws.readyState === WebSocket.OPEN) {
+        const packet = pendingVideo;
+        pendingVideo = null;
+        request('v');
+        const img = await createImageBitmap(new Blob([new Uint8Array(packet, 9)], {type:'image/jpeg'}));
+        if (ws !== socket || ws.readyState !== WebSocket.OPEN) { img.close(); return; }
+        if (canvas.width !== img.width || canvas.height !== img.height) {
+          canvas.width = img.width; canvas.height = img.height;
+        }
+        ctx.drawImage(img, 0, 0); img.close();
+        paintedFrame(canvas.width,canvas.height,new DataView(packet).getFloat64(1,true));
+      }
+    } catch (e) { status.textContent = '播放失敗：'+e.message; }
+    finally { drawing = false; }
+  };
+  ws.onclose = () => {
+    if (socket !== ws) return;
+    clearInterval(timer); status.textContent = '連線中斷，正在重連…';
+    retry = setTimeout(connect, 1500);
+  };
+}
+sound.onclick = async () => {
+  if (!audible) {
+    try {
+      audio ||= new AudioContext({latencyHint:'interactive'});
+      await audio.resume(); nextAudio=0; audible=true; sound.textContent='靜音';
+      if (socket?.readyState===1) socket.send('a');
+    } catch(e) { status.textContent='聲音無法啟動：'+e.message; }
+  } else {
+    audible=false; sound.textContent='開啟聲音';
+    if (socket?.readyState===1) socket.send('mute');
+    if (audio) { await audio.close(); audio=null; }
+  }
+};
+quality.onchange = () => {
+  try { localStorage.setItem('gc553-height', quality.value); } catch {}
+  autoHeight = screenHeight(); changedAt = performance.now(); reconnect();
+};
+document.querySelector('#full').onclick = async () => {
+  try { await main.requestFullscreen(); }
+  catch { main.classList.add('immersive'); }
+};
+video.onclick = canvas.onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  main.classList.remove('immersive');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') main.classList.remove('immersive'); });
+connect();
+</script>
+</html>

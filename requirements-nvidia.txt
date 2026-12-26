@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# --- 選用：MJPEG 4K 零拷貝(GPU) 模式（需 NVIDIA 顯卡；缺少時 App 自動隱藏該選項）---
+PyNvVideoCodec>=2.1.0
+nvidia-cuda-runtime-cu12
+cuda-python>=12.0

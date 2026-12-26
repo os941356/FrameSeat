@@ -1,0 +1,122 @@
+[
+  {
+    "case": "2560x1440_60_60_off",
+    "scope": "live capture",
+    "duration": 1.1741686000023037,
+    "issue": [
+      "\u7121\u6cd5\u78ba\u8a8d HDMI \u70ba PQ/BT.2020\u3002\u78ba\u8a8d PS5 \u5df2\u555f\u7528 HDR\uff0c\u518d\u9078\u300c\u6307\u5b9a PQ \u9650\u5e45\uff0f\u5168\u5e45\u300d\u3002"
+    ],
+    "source_label": "",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "effective": 0,
+    "fallback": "",
+    "mailbox_drop": 0,
+    "counts": {},
+    "capture_fps": 1.7033328944378823,
+    "submitted_fps": 0.0,
+    "generated_fps": 0.0,
+    "queue_max": 0,
+    "software_latency_ms": [],
+    "frame_interval_ms": [],
+    "gpu_draw_ms": [],
+    "motion_plus_first_warp_ms": [],
+    "latency_scope": "callback (synthetic delivery when simulated) to accepted Present submission; generated timestamps interpolated"
+  },
+  {
+    "case": "2560x1440_60_60_120",
+    "scope": "live capture",
+    "duration": 1.343897900020238,
+    "issue": [
+      "\u7121\u6cd5\u78ba\u8a8d HDMI \u70ba PQ/BT.2020\u3002\u78ba\u8a8d PS5 \u5df2\u555f\u7528 HDR\uff0c\u518d\u9078\u300c\u6307\u5b9a PQ \u9650\u5e45\uff0f\u5168\u5e45\u300d\u3002"
+    ],
+    "source_label": "",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "effective": 120,
+    "fallback": "",
+    "mailbox_drop": 0,
+    "counts": {},
+    "capture_fps": 1.4882082931820055,
+    "submitted_fps": 0.0,
+    "generated_fps": 0.0,
+    "queue_max": 0,
+    "software_latency_ms": [],
+    "frame_interval_ms": [],
+    "gpu_draw_ms": [],
+    "motion_plus_first_warp_ms": [],
+    "latency_scope": "callback (synthetic delivery when simulated) to accepted Present submission; generated timestamps interpolated"
+  },
+  {
+    "case": "3840x2160_30_30_off",
+    "scope": "live capture",
+    "duration": 1.1668301000026986,
+    "issue": [
+      "\u7121\u6cd5\u78ba\u8a8d HDMI \u70ba PQ/BT.2020\u3002\u78ba\u8a8d PS5 \u5df2\u555f\u7528 HDR\uff0c\u518d\u9078\u300c\u6307\u5b9a PQ \u9650\u5e45\uff0f\u5168\u5e45\u300d\u3002"
+    ],
+    "source_label": "",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "effective": 0,
+    "fallback": "",
+    "mailbox_drop": 0,
+    "counts": {},
+    "capture_fps": 1.714045600979418,
+    "submitted_fps": 0.0,
+    "generated_fps": 0.0,
+    "queue_max": 0,
+    "software_latency_ms": [],
+    "frame_interval_ms": [],
+    "gpu_draw_ms": [],
+    "motion_plus_first_warp_ms": [],
+    "latency_scope": "callback (synthetic delivery when simulated) to accepted Present submission; generated timestamps interpolated"
+  },
+  {
+    "case": "3840x2160_30_30_60",
+    "scope": "live capture",
+    "duration": 0.9620975999860093,
+    "issue": [
+      "\u7121\u6cd5\u78ba\u8a8d HDMI \u70ba PQ/BT.2020\u3002\u78ba\u8a8d PS5 \u5df2\u555f\u7528 HDR\uff0c\u518d\u9078\u300c\u6307\u5b9a PQ \u9650\u5e45\uff0f\u5168\u5e45\u300d\u3002"
+    ],
+    "source_label": "",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "effective": 60,
+    "fallback": "",
+    "mailbox_drop": 0,
+    "counts": {},
+    "capture_fps": 2.078791174647025,
+    "submitted_fps": 0.0,
+    "generated_fps": 0.0,
+    "queue_max": 0,
+    "software_latency_ms": [],
+    "frame_interval_ms": [],
+    "gpu_draw_ms": [],
+    "motion_plus_first_warp_ms": [],
+    "latency_scope": "callback (synthetic delivery when simulated) to accepted Present submission; generated timestamps interpolated"
+  },
+  {
+    "case": "3840x2160_30_30_120",
+    "scope": "live capture",
+    "duration": 1.0537368000368588,
+    "issue": [
+      "\u7121\u6cd5\u78ba\u8a8d HDMI \u70ba PQ/BT.2020\u3002\u78ba\u8a8d PS5 \u5df2\u555f\u7528 HDR\uff0c\u518d\u9078\u300c\u6307\u5b9a PQ \u9650\u5e45\uff0f\u5168\u5e45\u300d\u3002"
+    ],
+    "source_label": "",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "effective": 120,
+    "fallback": "",
+    "mailbox_drop": 0,
+    "counts": {},
+    "capture_fps": 1.898007168327083,
+    "submitted_fps": 0.0,
+    "generated_fps": 0.0,
+    "queue_max": 0,
+    "software_latency_ms": [],
+    "frame_interval_ms": [],
+    "gpu_draw_ms": [],
+    "motion_plus_first_warp_ms": [],
+    "latency_scope": "callback (synthetic delivery when simulated) to accepted Present submission; generated timestamps interpolated"
+  }
+]

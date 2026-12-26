@@ -1,0 +1,199 @@
+{
+  "epochs": [
+    {
+      "width": 2560,
+      "height": 1440,
+      "requested_fps": 60,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 2.095,
+        "p95": 2.362,
+        "p99": 2.685
+      },
+      "open_ms": 35.37349996622652,
+      "inputs": 1457,
+      "sample_timeouts": 4,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.074151600012556,
+      "measured_fps": 59.73530539492028,
+      "interval_ms": {
+        "p50": 16.683,
+        "p95": 16.733,
+        "p99": 16.819
+      },
+      "private_mib": 523.07421875,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "requested_fps": 30,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 4.691,
+        "p95": 5.26,
+        "p99": 6.146
+      },
+      "open_ms": 32.344100007321686,
+      "inputs": 726,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.087381799996365,
+      "measured_fps": 29.9194422936248,
+      "interval_ms": {
+        "p50": 33.334,
+        "p95": 33.417,
+        "p99": 33.545
+      },
+      "private_mib": 549.16796875,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "requested_fps": 60,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 2.062,
+        "p95": 2.339,
+        "p99": 2.519
+      },
+      "open_ms": 32.29740000097081,
+      "inputs": 1448,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.090422599983867,
+      "measured_fps": 59.70361467009067,
+      "interval_ms": {
+        "p50": 16.681,
+        "p95": 16.724,
+        "p99": 16.768
+      },
+      "private_mib": 523.0703125,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "requested_fps": 30,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 4.763,
+        "p95": 5.421,
+        "p99": 6.147
+      },
+      "open_ms": 32.267200003843755,
+      "inputs": 726,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.112548000004608,
+      "measured_fps": 29.918342197324787,
+      "interval_ms": {
+        "p50": 33.333,
+        "p95": 33.424,
+        "p99": 33.526
+      },
+      "private_mib": 549.1796875,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "requested_fps": 60,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 2.042,
+        "p95": 2.244,
+        "p99": 2.49
+      },
+      "open_ms": 59.08370000543073,
+      "inputs": 1449,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.09066410001833,
+      "measured_fps": 59.73674963284707,
+      "interval_ms": {
+        "p50": 16.683,
+        "p95": 16.723,
+        "p99": 16.755
+      },
+      "private_mib": 522.89453125,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "requested_fps": 30,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 4.729,
+        "p95": 5.359,
+        "p99": 5.967
+      },
+      "open_ms": 33.539699972607195,
+      "inputs": 726,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.093123500002548,
+      "measured_fps": 29.91799008486561,
+      "interval_ms": {
+        "p50": 33.333,
+        "p95": 33.425,
+        "p99": 33.543
+      },
+      "private_mib": 549.375,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "requested_fps": 60,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 2.096,
+        "p95": 2.555,
+        "p99": 3.953
+      },
+      "open_ms": 58.054600027389824,
+      "inputs": 1448,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 25.094140400004108,
+      "measured_fps": 59.73386511420106,
+      "interval_ms": {
+        "p50": 16.683,
+        "p95": 16.739,
+        "p99": 16.881
+      },
+      "private_mib": 523.046875,
+      "remaining_callback_objects": 0
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "requested_fps": 30,
+      "held_frame_valid_after_shutdown": true,
+      "callback_to_owned_host_frame_ms": {
+        "p50": 4.527,
+        "p95": 4.943,
+        "p99": 5.85
+      },
+      "open_ms": 32.13360003428534,
+      "inputs": 105,
+      "sample_timeouts": 5,
+      "p010_nonzero_low6_sampled": 0,
+      "elapsed_s": 4.4237560000037774,
+      "measured_fps": 29.447739917458893,
+      "interval_ms": {
+        "p50": 33.33,
+        "p95": 33.408,
+        "p99": 33.437
+      },
+      "private_mib": 549.63671875,
+      "remaining_callback_objects": 0
+    }
+  ],
+  "errors": [],
+  "duration_s": 180.06754299998283,
+  "purpose": "Capture-only hardware lifecycle; no HDR display/FG/A/V assertions."
+}

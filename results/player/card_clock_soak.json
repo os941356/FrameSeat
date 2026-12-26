@@ -1,0 +1,358 @@
+[
+  {
+    "scope": "physical GC553 timestamps / synthetic PQ pixels",
+    "input": [
+      3840,
+      2160,
+      30
+    ],
+    "target": "120",
+    "timing_note": "This soak preceded the fix that counts the synchronous upload before Present. Use card_clock.json for corrected callback-to-submission and interval percentiles. FPS, frame counts, memory samples and queue depth here are unaffected. The first sample includes loading the memory probe.",
+    "duration_s": 180.17190359998494,
+    "fullscreen": true,
+    "monitor": "AORUS FO32U2P",
+    "viewport": [
+      3840,
+      2160
+    ],
+    "display": "\\\\.\\DISPLAY2 colorspace=12 outputBits=10 minNits=0.0002 maxNits=465.50 fullFrameNits=276.79",
+    "output": "HDR10/PQ BT.2020 (RGB10A2)",
+    "issue": "",
+    "capture_fps": 29.999128010547654,
+    "generated_fps": 89.87527842271936,
+    "submitted_fps": 119.85220541346273,
+    "mailbox_drops": 5,
+    "counts": {
+      "capture": 5400,
+      "unique": 5400,
+      "miss": 2,
+      "original": 1,
+      "present": 21594,
+      "busy": 3,
+      "cut": 1,
+      "generated": 16193,
+      "endpoint": 5400
+    },
+    "queue_max": 4,
+    "software_latency_ms": [
+      33.93,
+      34.47,
+      34.9
+    ],
+    "frame_interval_ms": [
+      8.07,
+      9.05,
+      9.55
+    ],
+    "effective": 120,
+    "fallback": "",
+    "dxgi_stats": null,
+    "memory_samples": [
+      {
+        "seconds": 0.17,
+        "private_mib": 1161.0078125,
+        "adapter_usage": "GPU / VRAM \u2014",
+        "counts": {}
+      },
+      {
+        "seconds": 10.16,
+        "private_mib": 1121.16015625,
+        "adapter_usage": "RTX 5080 GPU 2% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 300,
+          "unique": 300,
+          "original": 1,
+          "present": 1196,
+          "busy": 2,
+          "cut": 1,
+          "generated": 896,
+          "endpoint": 299
+        }
+      },
+      {
+        "seconds": 20.16,
+        "private_mib": 1121.16015625,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 600,
+          "unique": 600,
+          "original": 1,
+          "present": 2396,
+          "busy": 2,
+          "cut": 1,
+          "generated": 1796,
+          "endpoint": 599
+        }
+      },
+      {
+        "seconds": 30.16,
+        "private_mib": 1121.1171875,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 900,
+          "unique": 900,
+          "original": 1,
+          "present": 3596,
+          "busy": 2,
+          "cut": 1,
+          "generated": 2696,
+          "endpoint": 899
+        }
+      },
+      {
+        "seconds": 40.16,
+        "private_mib": 1121.1171875,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 1200,
+          "unique": 1200,
+          "original": 1,
+          "present": 4796,
+          "busy": 2,
+          "cut": 1,
+          "generated": 3596,
+          "endpoint": 1199
+        }
+      },
+      {
+        "seconds": 50.16,
+        "private_mib": 1121.1171875,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 1500,
+          "unique": 1500,
+          "original": 1,
+          "present": 5996,
+          "busy": 2,
+          "cut": 1,
+          "generated": 4496,
+          "endpoint": 1499
+        }
+      },
+      {
+        "seconds": 60.16,
+        "private_mib": 1120.953125,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 4.0/15.9 GiB",
+        "counts": {
+          "capture": 1800,
+          "unique": 1800,
+          "miss": 2,
+          "original": 1,
+          "present": 7193,
+          "busy": 3,
+          "cut": 1,
+          "generated": 5393,
+          "endpoint": 1799
+        }
+      },
+      {
+        "seconds": 70.16,
+        "private_mib": 1120.953125,
+        "adapter_usage": "RTX 5080 GPU 11% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 2100,
+          "unique": 2100,
+          "miss": 2,
+          "original": 1,
+          "present": 8393,
+          "busy": 3,
+          "cut": 1,
+          "generated": 6293,
+          "endpoint": 2099
+        }
+      },
+      {
+        "seconds": 80.16,
+        "private_mib": 1120.9609375,
+        "adapter_usage": "RTX 5080 GPU 11% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 2400,
+          "unique": 2400,
+          "miss": 2,
+          "original": 1,
+          "present": 9593,
+          "busy": 3,
+          "cut": 1,
+          "generated": 7193,
+          "endpoint": 2399
+        }
+      },
+      {
+        "seconds": 90.16,
+        "private_mib": 1120.9609375,
+        "adapter_usage": "RTX 5080 GPU 11% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 2700,
+          "unique": 2700,
+          "miss": 2,
+          "original": 1,
+          "present": 10793,
+          "busy": 3,
+          "cut": 1,
+          "generated": 8093,
+          "endpoint": 2699
+        }
+      },
+      {
+        "seconds": 100.16,
+        "private_mib": 1120.9609375,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 3000,
+          "unique": 3000,
+          "miss": 2,
+          "original": 1,
+          "present": 11993,
+          "busy": 3,
+          "cut": 1,
+          "generated": 8993,
+          "endpoint": 2999
+        }
+      },
+      {
+        "seconds": 110.16,
+        "private_mib": 1120.9609375,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 3300,
+          "unique": 3300,
+          "miss": 2,
+          "original": 1,
+          "present": 13193,
+          "busy": 3,
+          "cut": 1,
+          "generated": 9893,
+          "endpoint": 3299
+        }
+      },
+      {
+        "seconds": 120.16,
+        "private_mib": 1120.9609375,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 3600,
+          "unique": 3600,
+          "miss": 2,
+          "original": 1,
+          "present": 14393,
+          "busy": 3,
+          "cut": 1,
+          "generated": 10793,
+          "endpoint": 3599
+        }
+      },
+      {
+        "seconds": 130.16,
+        "private_mib": 1120.99609375,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 3900,
+          "unique": 3900,
+          "miss": 2,
+          "original": 1,
+          "present": 15593,
+          "busy": 3,
+          "cut": 1,
+          "generated": 11693,
+          "endpoint": 3899
+        }
+      },
+      {
+        "seconds": 140.16,
+        "private_mib": 1120.92578125,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 4200,
+          "unique": 4200,
+          "miss": 2,
+          "original": 1,
+          "present": 16793,
+          "busy": 3,
+          "cut": 1,
+          "generated": 12593,
+          "endpoint": 4199
+        }
+      },
+      {
+        "seconds": 150.16,
+        "private_mib": 1120.92578125,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 4.0/15.9 GiB",
+        "counts": {
+          "capture": 4500,
+          "unique": 4500,
+          "miss": 2,
+          "original": 1,
+          "present": 17993,
+          "busy": 3,
+          "cut": 1,
+          "generated": 13493,
+          "endpoint": 4499
+        }
+      },
+      {
+        "seconds": 160.16,
+        "private_mib": 1120.92578125,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 4800,
+          "unique": 4800,
+          "miss": 2,
+          "original": 1,
+          "present": 19193,
+          "busy": 3,
+          "cut": 1,
+          "generated": 14393,
+          "endpoint": 4799
+        }
+      },
+      {
+        "seconds": 170.16,
+        "private_mib": 1120.92578125,
+        "adapter_usage": "RTX 5080 GPU 11% \u00b7 VRAM 4.0/15.9 GiB",
+        "counts": {
+          "capture": 5100,
+          "unique": 5100,
+          "miss": 2,
+          "original": 1,
+          "present": 20393,
+          "busy": 3,
+          "cut": 1,
+          "generated": 15293,
+          "endpoint": 5099
+        }
+      },
+      {
+        "seconds": 180.16,
+        "private_mib": 1120.92578125,
+        "adapter_usage": "RTX 5080 GPU 13% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 5400,
+          "unique": 5400,
+          "miss": 2,
+          "original": 1,
+          "present": 21593,
+          "busy": 3,
+          "cut": 1,
+          "generated": 16193,
+          "endpoint": 5399
+        }
+      },
+      {
+        "seconds": 180.17,
+        "private_mib": 1144.75390625,
+        "adapter_usage": "RTX 5080 GPU 10% \u00b7 VRAM 3.9/15.9 GiB",
+        "counts": {
+          "capture": 5400,
+          "unique": 5400,
+          "miss": 2,
+          "original": 1,
+          "present": 21594,
+          "busy": 3,
+          "cut": 1,
+          "generated": 16193,
+          "endpoint": 5400
+        }
+      }
+    ]
+  }
+]

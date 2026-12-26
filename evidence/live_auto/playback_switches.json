@@ -1,0 +1,62 @@
+[
+  {
+    "requested": "sdr",
+    "actual": "sdr",
+    "codec": "nv12",
+    "frames": 89,
+    "gpu_generated": 0,
+    "submitted": 0,
+    "state": "3840×2160 @ 60fps  ｜  解碼 60 ｜ 顯示 60 fps",
+    "recovery": "",
+    "hdr_override_available": false,
+    "display": ""
+  },
+  {
+    "requested": "sdr60",
+    "actual": "sdr60",
+    "codec": "nv12",
+    "frames": 90,
+    "gpu_generated": 0,
+    "submitted": 90,
+    "state": "3840×2160 · SDR / Rec.709 ｜ 擷取 60 · 生成 0 · 提交 60 fps",
+    "recovery": "",
+    "hdr_override_available": false,
+    "display": "\\\\.\\DISPLAY1 colorspace=12 outputBits=10 minNits=0.0003 maxNits=541.72 fullFrameNits=329.17"
+  },
+  {
+    "requested": "sdr120",
+    "actual": "sdr120",
+    "codec": "nv12",
+    "frames": 90,
+    "gpu_generated": 90,
+    "submitted": 180,
+    "state": "3840×2160 · SDR / Rec.709 ｜ 擷取 60 · 生成 60 · 提交 120 fps",
+    "recovery": "",
+    "hdr_override_available": false,
+    "display": "\\\\.\\DISPLAY1 colorspace=12 outputBits=10 minNits=0.0003 maxNits=541.72 fullFrameNits=329.17"
+  },
+  {
+    "requested": "120",
+    "actual": "sdr120",
+    "codec": "nv12",
+    "frames": 90,
+    "gpu_generated": 89,
+    "submitted": 178,
+    "state": "3840×2160 · SDR / Rec.709 ｜ 擷取 60 · 生成 60 · 提交 120 fps",
+    "recovery": "已切回 SDR。無法確認 HDMI 為 PQ/BT.2020。確認 PS5 已啟用 HDR，再選「指定 PQ 限幅／全幅」。",
+    "hdr_override_available": true,
+    "display": "\\\\.\\DISPLAY1 colorspace=12 outputBits=10 minNits=0.0003 maxNits=541.72 fullFrameNits=329.17"
+  },
+  {
+    "requested": "sdr",
+    "actual": "sdr",
+    "codec": "nv12",
+    "frames": 90,
+    "gpu_generated": 0,
+    "submitted": 0,
+    "state": "3840×2160 @ 60fps  ｜  解碼 60 ｜ 顯示 60 fps",
+    "recovery": "",
+    "hdr_override_available": false,
+    "display": ""
+  }
+]

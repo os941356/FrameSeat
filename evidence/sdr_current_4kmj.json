@@ -1,0 +1,76 @@
+{
+  "revision": "working",
+  "mode": "4kmj",
+  "requested": [
+    3840,
+    2160,
+    120,
+    "mjpeg_gpu"
+  ],
+  "duration_s": 8.002232300001197,
+  "source_observed": "Inspect source separately. Delivery FPS does not establish unique game FPS.",
+  "screen": "AORUS FO32U2P",
+  "widget_size_pixels": "960x540 logical",
+  "capture_fps": 0.0,
+  "decode_fps": 0.0,
+  "qt_swap_fps": 0.0,
+  "present_interval_ms": null,
+  "capture_interval_ms": null,
+  "callback_to_GL_submission_ms": null,
+  "callback_to_qt_swap_ms": null,
+  "callbacks_s": [],
+  "qt_swaps_s": [],
+  "raw_submission_ages_ms": [],
+  "gpu_path_skipped": 0,
+  "gpu_path_dropped": 0,
+  "decoded_not_swapped_estimate": 0,
+  "process_cpu_pct_one_core": 9.372384753188031,
+  "gpu_total_util_vram_mib": [
+    [
+      7,
+      3647
+    ],
+    [
+      11,
+      3863
+    ],
+    [
+      0,
+      3863
+    ],
+    [
+      5,
+      3863
+    ],
+    [
+      2,
+      3862
+    ],
+    [
+      1,
+      3862
+    ],
+    [
+      2,
+      3862
+    ],
+    [
+      2,
+      3862
+    ],
+    [
+      1,
+      3859
+    ],
+    [
+      2,
+      3857
+    ]
+  ],
+  "stream_descriptions": [],
+  "audio_active": true,
+  "audio_peak": 0.049774169921875,
+  "audio_sync_measured_ms": null,
+  "controller_to_photon_ms": null,
+  "unique_source_fps": null
+}

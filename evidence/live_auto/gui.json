@@ -1,0 +1,36 @@
+[
+  {
+    "width": 2560,
+    "height": 1440,
+    "frames": 135,
+    "device": "Live Gamer Ultra 2.1-Video",
+    "input": "auto",
+    "output": "auto",
+    "source_issue": "無法確認 HDMI 為 PQ/BT.2020。確認 PS5 已啟用 HDR，再選「指定 PQ 限幅／全幅」。",
+    "status_text": "無法確認 HDMI 為 PQ/BT.2020。確認 PS5 已啟用 HDR，再選「指定 PQ 限幅／全幅」。  ·  音訊 0 ms",
+    "status_visible": true,
+    "requested_fps": 60,
+    "fullscreen_entered": true,
+    "fullscreen_exited": true,
+    "fg120": "120",
+    "fg_off": "off",
+    "hot_toggle_kept_capture": true
+  },
+  {
+    "width": 3840,
+    "height": 2160,
+    "frames": 62,
+    "device": "Live Gamer Ultra 2.1-Video",
+    "input": "auto",
+    "output": "auto",
+    "source_issue": "無法確認 HDMI 為 PQ/BT.2020。確認 PS5 已啟用 HDR，再選「指定 PQ 限幅／全幅」。",
+    "status_text": "無法確認 HDMI 為 PQ/BT.2020。確認 PS5 已啟用 HDR，再選「指定 PQ 限幅／全幅」。  ·  音訊 0 ms",
+    "status_visible": true,
+    "requested_fps": 30,
+    "fullscreen_entered": true,
+    "fullscreen_exited": true,
+    "fg120": "120",
+    "fg_off": "off",
+    "hot_toggle_kept_capture": true
+  }
+]
