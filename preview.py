@@ -14,6 +14,7 @@ import re
 import threading
 from urllib.parse import quote
 import capture_modes as modes
+import player_ui
 
 import cv2
 import numpy as np
@@ -23,7 +24,7 @@ import av  # PyAV：行程內 libav 擷取，OpenCV 在本卡拿不到 NV12（DS
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QVBoxLayout, QHBoxLayout, QComboBox,
-    QLabel, QSizePolicy, QPushButton, QSlider, QProgressBar, QCheckBox, QDialog, QLineEdit,
+    QLabel, QSizePolicy, QPushButton, QDialog, QLineEdit,
 )
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtCore import Qt, QThread, Signal, QTimer, QSettings, QProcess
@@ -376,6 +377,8 @@ def _max_fps(codec: str, w: int, device: str) -> float:
         return float('inf')
     if codec == 'p010':
         return 30 if w >= 3840 else 60
+    if codec == 'yuyv422':
+        return 50 if w >= 3840 else (120 if w == 1920 else 60)
     if codec in ('mjpeg', 'mjpeg_gpu'):
         return 240 if w < 2560 else 144   # 1080p 240、2K/4K 最高 144
     if w >= 3840:   # 4K
@@ -417,6 +420,7 @@ class CaptureThread(QThread):
         self.lan_stream = None
         self.last_error = ''
         self.open_failures = 0
+        self.input_format = ''
         self._last_w     = self._last_h = 0
         self._container  = None
         self.frames      = 0     # 累計實際解出的影格數（給 GUI 算實測 fps）
@@ -483,6 +487,8 @@ class CaptureThread(QThread):
             try:
                 self.last_error = ''
                 stream = container.streams.video[0]
+                cc = stream.codec_context
+                self.input_format = f'{cc.name} / {cc.pix_fmt or "unknown"}'
                 for frame in container.decode(stream):
                     if not self._running:
                         break
@@ -624,6 +630,8 @@ class CaptureThread(QThread):
             try:
                 self.last_error = ''
                 stream = container.streams.video[0]
+                cc = stream.codec_context
+                self.input_format = f'{cc.name} / {cc.pix_fmt or "unknown"}'
                 for packet in container.demux(stream):
                     if not self._running:
                         break
@@ -1033,7 +1041,8 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("FrameSeat")
-        self.resize(1920, 1080)
+        area = self.screen().availableGeometry()
+        self.resize(min(1360, int(area.width()*.9)), min(880, int(area.height()*.88)))
         self._settings = QSettings("gc553_preview", "GC553Preview")
         self._capture: CaptureThread | None = None
         self._deferred_capture_action = None
@@ -1060,189 +1069,17 @@ class MainWindow(QMainWindow):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # ── 控制列 ──
-        self._bar = bar = QWidget()
-        bar.setStyleSheet('background:#1e1e1e;color:#ddd')
-        settings_rows = QVBoxLayout(bar)
-        settings_rows.setContentsMargins(0, 0, 0, 0)
-        settings_rows.setSpacing(0)
-        bl = capture_controls = QHBoxLayout()
-        settings_rows.addLayout(bl)
-        bl.setContentsMargins(8, 2, 8, 2)
-        bl.setSpacing(8)
-
-        bl.addWidget(_lbl("視訊裝置:"))
-        self._vid_combo = QComboBox()
-        self._vid_combo.setFixedWidth(110)
-        bl.addWidget(self._vid_combo)
-
-        bl.addWidget(_lbl("解析度:"))
-        self._res_combo = QComboBox()
-        self._res_combo.setFixedWidth(120)
-        for w, h in RESOLUTIONS:
-            self._res_combo.addItem(f"{w}×{h}", (w, h))
-        self._res_combo.setCurrentIndex(1)  # 一般裝置保守預設；GC553G2 稍後自動套最佳模式
-        bl.addWidget(self._res_combo)
-
-        bl.addWidget(_lbl("FPS:"))
-        self._fps_combo = QComboBox()
-        self._fps_combo.setFixedWidth(70)
-        for f in FRAMERATES:
-            self._fps_combo.addItem(str(f), f)
-        self._fps_combo.setCurrentIndex(2)  # 預設 120
-        bl.addWidget(self._fps_combo)
-
-        bl.addWidget(_lbl("格式:"))
-        self._fmt_combo = QComboBox()
-        self._fmt_combo.setFixedWidth(130)
-        self._fmt_combo.addItem("NV12 未壓縮",   'nv12')   # 未壓縮，2K120 上限
-        self._fmt_combo.addItem("MJPEG 4K",    'mjpeg')  # 壓縮，軟解/有 GPU→CPU 來回拷貝
-        if nvc_decode.AVAILABLE:
-            # NVDEC GPU 常駐零拷貝：4K120 滿格、最低延遲（解碼~270fps，遠超來源）
-            self._fmt_combo.addItem("MJPEG 4K 零拷貝", 'mjpeg_gpu')
-        self._fmt_combo.addItem('P010 · 10-bit', 'p010')
-        self._fmt_combo.setCurrentIndex(0)
-        bl.addWidget(self._fmt_combo)
-
-        # MJPEG 去色帶（選用，預設關：會犧牲暗部微細節換取色帶平滑，依個人取捨）
-        self._deband_cb = QCheckBox("去色帶")
-        self._deband_cb.setStyleSheet("color:#ccc;")
-        self._deband_cb.setChecked(False)
-        self._deband_cb.toggled.connect(self._on_deband)
-        bl.addWidget(self._deband_cb)
-
-        bl = QHBoxLayout()
-        bl.setContentsMargins(8, 2, 8, 2)
-        settings_rows.addLayout(bl)
-        bl.addWidget(_lbl("音訊輸入:"))
-        self._ain_combo = QComboBox()
-        self._ain_combo.setFixedWidth(200)
-        bl.addWidget(self._ain_combo)
-
-        bl.addWidget(_lbl("輸出:"))
-        self._aout_combo = QComboBox()
-        self._aout_combo.setFixedWidth(160)
-        bl.addWidget(self._aout_combo)
-
-        self._audio_btn = QPushButton("▶ 音訊")
-        self._audio_btn.setFixedWidth(72)
-        self._audio_btn.setCheckable(True)
-        self._audio_btn.clicked.connect(self._toggle_audio)
-        bl.addWidget(self._audio_btn)
-
-        # ── 音量滑桿 ──
-        bl.addWidget(_lbl("音量:"))
-        self._vol_slider = QSlider(Qt.Horizontal)
-        self._vol_slider.setFixedWidth(90)
-        self._vol_slider.setRange(0, 200)       # 0% ~ 200%
-        self._vol_slider.setValue(100)
-        self._vol_slider.valueChanged.connect(self._on_volume)
-        bl.addWidget(self._vol_slider)
-        self._vol_lbl = _lbl("100%")
-        self._vol_lbl.setFixedWidth(40)
-        bl.addWidget(self._vol_lbl)
-
-        # ── 音量條（即時電平表）──
-        self._level_bar = QProgressBar()
-        self._level_bar.setFixedWidth(120)
-        self._level_bar.setFixedHeight(14)
-        self._level_bar.setRange(0, 100)
-        self._level_bar.setTextVisible(False)
-        self._level_bar.setStyleSheet(
-            "QProgressBar{background:#000;border:1px solid #333;border-radius:2px;}"
-            "QProgressBar::chunk{background:#2ecc40;}")
-        bl.addWidget(self._level_bar)
-
-        # ── 音訊延遲（對嘴型：聲音超前畫面就往右加大）──
-        bl.addWidget(_lbl("延遲:"))
-        self._delay_slider = QSlider(Qt.Horizontal)
-        self._delay_slider.setFixedWidth(90)
-        self._delay_slider.setRange(-100, 400)
-        self._delay_slider.setToolTip('調整音訊延遲；負值可減少補幀的自動補償，總延遲最低為零。')
-        self._delay_slider.setValue(0)
-        self._delay_slider.valueChanged.connect(self._on_delay)
-        bl.addWidget(self._delay_slider)
-        self._delay_lbl = _lbl("0ms")
-        self._delay_lbl.setFixedWidth(46)
-        bl.addWidget(self._delay_lbl)
-
-        bl.addStretch()
-        self._info = _lbl("等待訊號…")
-        self._info.setStyleSheet("color:#888; font-size:12px;")
-        # The current capture rate stays visible on the playback bar.
-
-        hint = _lbl("F11 / Alt+Enter 全螢幕  |  Esc 離開")
-        hint.setStyleSheet("color:#444; font-size:11px;")
-        bl.addWidget(hint)
-
-        root.addWidget(bar)
-        self._advanced = QWidget()
-        controls = QHBoxLayout(self._advanced)
-        self._advanced.setObjectName('playbackBar')
-        self._advanced.setStyleSheet('QWidget#playbackBar{background:#20252b;} '
-                                     'QComboBox,QPushButton{min-height:25px;padding:0 7px;}')
-        controls.setContentsMargins(10, 4, 10, 4)
-        def choice(label, items, key, default, layout=controls):
-            layout.addWidget(_lbl(label))
-            combo = QComboBox()
-            for title, value in items:
-                combo.addItem(title, value)
-            combo.setCurrentIndex(max(0, combo.findData(self._settings.value(key, default))))
-            layout.addWidget(combo)
-            return combo
-        self._preset = choice('播放模式', [('自訂設定',''), ('SDR 原畫','sdr'), ('SDR 補幀 60','sdr60'),
-                                ('SDR 補幀 120','sdr120'), ('HDR 原畫','off'),
-                                ('HDR 補幀 60','60'), ('HDR 補幀 120','120')],
-                                'hdr/preset', '')
-        self._hdr_mode = choice('HDR 輸出', [('自動','auto'), ('原生 HDR','native'),
-                                       ('轉 SDR','sdr')], 'hdr/output','auto', capture_controls)
-        self._hdr_input = choice('輸入色彩', [('依裝置標記','auto'), ('PS5 HDR10／裝置色階','ps5'), ('指定 PQ 限幅','limited'),
-                                         ('指定 PQ 全幅','full')], 'hdr/input','auto', capture_controls)
-        self._fg = choice('目標幀率', [('原畫','off'), ('60 fps','60'), ('120 fps','120'),
-                                    ('自動調整','auto')], 'hdr/fg','off')
-        self._quality = choice('VFG 品質', [('建議檔位','recommended'), ('效能（Low）','low'),
-                                         ('均衡（Medium）','medium'), ('高品質（High）','high')],
-                               'vfg/quality', 'recommended')
-        self._quality.setToolTip('建議檔位：60 fps 使用 High，120 fps／自動使用 Medium。手動品質套用於 SDR 與 HDR。')
-        reconnect = QPushButton('重新連線')
-        reconnect.setToolTip('用目前的格式重新開啟擷取卡')
-        reconnect.clicked.connect(self._restart_capture)
-        capture_controls.addWidget(reconnect)
-        capture_controls.addStretch()
-        controls.addWidget(self._info)
-        controls.addStretch()
-        self._confirm_hdr = QPushButton('PS5 已輸出 HDR10 · 開啟 HDR')
-        self._confirm_hdr.setToolTip('使用主機已確認的 PQ／BT.2020 與擷取卡回報的色階。可在裝置設定手動指定色階。')
-        self._confirm_hdr.clicked.connect(self._open_confirmed_hdr)
-        controls.addWidget(self._confirm_hdr)
-        self._confirm_hdr.hide()
-        self._settings_btn = QPushButton('裝置與音訊')
-        self._settings_btn.setCheckable(True)
-        self._settings_btn.toggled.connect(bar.setVisible)
-        controls.addWidget(self._settings_btn)
-        self._mirror_btn = QPushButton('第二螢幕')
-        self._mirror_btn.setToolTip('F9 開關遊戲副畫面；在副畫面雙擊可切換全螢幕')
-        self._mirror_btn.clicked.connect(self._toggle_mirror)
-        controls.addWidget(self._mirror_btn)
-        self._lan_btn = QPushButton('內網串流')
-        self._lan_btn.setToolTip('F10 開啟或管理瀏覽器直播')
-        self._lan_btn.clicked.connect(self._open_lan)
-        controls.addWidget(self._lan_btn)
-        root.insertWidget(0, self._advanced)
-        bar.hide()
-        self._status = QLabel()
-        self._status.setWordWrap(True)
-        self._status.setStyleSheet('background:#151515;color:#ddd;padding:3px')
-        root.addWidget(self._status)
-        self._telemetry = self._settings.value('hdr/telemetry', False, type=bool)
-        self._status.hide()
-
+        player_ui.build(self, root)
         # ── 影像區 ──
         self._gl = GLVideoWidget()
-        root.addWidget(self._gl)
+        self._stage.addWidget(self._gl, 1)
+        self._waiting = player_ui.Standby(self)
+        standby = QVBoxLayout(self._gl)
+        standby.setContentsMargins(0,0,0,0)
+        standby.addWidget(self._waiting)
         self._hdr = HDRView()
         self._hdr.set_quality(self._quality.currentData())
-        root.addWidget(self._hdr, 1)
+        self._stage.addWidget(self._hdr, 1)
         self._hdr.hide()
         self._hdr.status_changed.connect(self._show_hdr_message)
         self._overlay = QLabel(self._hdr)
@@ -1390,10 +1227,9 @@ class MainWindow(QMainWindow):
             codec, size, fps = mode.codec, mode.size, mode.fps
         self._settings.setValue('sdr/fg', target)
         self._choose_mode(modes.Mode(*size, fps, codec))
-        for combo, value in ((self._fg, target),):
-            combo.blockSignals(True)
-            self._set_combo_data(combo, value)
-            combo.blockSignals(False)
+        self._fg.blockSignals(True)
+        self._set_combo_data(self._fg, target)
+        self._fg.blockSignals(False)
         cap = self._capture
         if not cap or (cap.codec, cap.req_w, cap.req_h, cap.req_fps) != (codec, *size, fps):
             self._on_video_profile_changed()
@@ -1435,6 +1271,7 @@ class MainWindow(QMainWindow):
 
     def _fg_changed(self):
         self._sync_mode_label()
+        player_ui.update_controls(self)
         target = self._fg.currentData()
         codec = self._fmt_combo.currentData()
         self._settings.setValue('hdr/fg' if codec == 'p010' else 'sdr/fg', target)
@@ -1455,6 +1292,7 @@ class MainWindow(QMainWindow):
 
     def _on_audio_dev_change(self):
         self._audio.lan_stream = None
+        self._audio_btn.setEnabled(self._ain_combo.currentData() is not None)
         output = self._aout_combo.currentData()
         name = ''
         if output is not None:
@@ -1470,7 +1308,6 @@ class MainWindow(QMainWindow):
             else:
                 self._audio.stop()
                 self._audio_btn.setChecked(False)
-                self._audio_btn.setText("▶ 音訊")
         if self._lan:
             self._set_lan_audio()
 
@@ -1557,6 +1394,14 @@ class MainWindow(QMainWindow):
             if nvc_decode.AVAILABLE:
                 labels['mjpeg_gpu'] = 'MJPEG · GPU'
             codecs = list(labels)
+            if fmt not in codecs:
+                fmt = 'nv12'
+            if size not in sizes:
+                size = (1920, 1080)
+            limit = _max_fps(fmt, size[0], self._vid_combo.currentData() or '')
+            rates = [n for n in (*rates, 50) if n <= limit and (n != 50 or limit == 50)]
+            rates.sort(reverse=True)
+            fps = min(rates, key=lambda n: abs(n-fps))
         self._replace_options(self._res_combo, [(f'{w}×{h}', (w,h)) for w,h in sizes], size)
         self._replace_options(self._fmt_combo, [(labels[c],c) for c in codecs], fmt)
         self._replace_options(self._fps_combo, [(f'{f:g}', f) for f in rates], fps)
@@ -1626,6 +1471,7 @@ class MainWindow(QMainWindow):
             return
         self._saved_capture = cap
         self._attempts.clear()
+        self._mode_source.setText(f'已收到影格  ·  {cap.input_format or cap.codec.upper()}')
         self._settings.setValue("video/device", cap.device_name)
         self._settings.setValue("profile/device", cap.device_name)
         for key, value in (('width',cap.req_w), ('height',cap.req_h), ('fps',cap.req_fps), ('codec',cap.codec)):
@@ -1647,7 +1493,9 @@ class MainWindow(QMainWindow):
 
     def _on_video_profile_changed(self):
         self._attempts = []
-        if self._catalog:
+        if not self._res_combo.currentData() or self._probe:
+            return
+        if self._catalog or self._fmt_combo.currentData() != 'p010':
             self._choose_mode(modes.Mode(*self._res_combo.currentData(), self._fps_combo.currentData(),
                                          self._fmt_combo.currentData()))
         elif self._fmt_combo.currentData() == 'p010':
@@ -1672,12 +1520,25 @@ class MainWindow(QMainWindow):
             return
         self._fmt_dims = (0, 0, 0)
         self._saved_capture = None
+        self._waiting.show()
+        self._waiting.update()
         self._deferred_capture_action = None
         if self._probe or not dev_name:
             self._capture = None
+            if not dev_name:
+                for combo in (self._res_combo, self._fmt_combo, self._fps_combo):
+                    self._replace_options(combo, [], None)
+            self._status.hide()
+            self._hdr_mode.setEnabled(False)
+            self._quality.setEnabled(False)
+            self._hdr.release()
+            self._hdr.hide()
+            self._gl.show()
+            player_ui.update_controls(self)
             self._info.setText('正在讀取裝置支援的格式…' if self._probe else '請連接擷取卡，再按「重新掃描」。')
             return
-        self._info.setText(self._mode_note or '等待訊號…')
+        self._info.setText('等待訊號…')
+        self._fps_t = time.time()
         # 切換來源/格式前重置 CUDA-GL 註冊：避免殘留註冊讓下一輪 respec 失敗（1282/黑屏）
         try:
             self._gl.makeCurrent()
@@ -1701,10 +1562,12 @@ class MainWindow(QMainWindow):
         if is_p010:
             self._recovery_note = ''
             self._confirm_hdr.hide()
-        self._display_status(bool(self._recovery_note) or (is_p010 and self._telemetry))
+        self._display_status(bool(self._recovery_note or ((is_p010 or sdr_motion) and self._telemetry)))
         self._hdr_mode.setEnabled(is_p010)
+        self._hdr_input.setEnabled(is_p010 or not self._catalog)
         self._fg.setEnabled(codec in ('p010','nv12') or not self._catalog)
         self._quality.setEnabled(self._fg.isEnabled())
+        player_ui.update_controls(self)
         self._on_delay(self._delay_slider.value())
         self._fps_prev = self._disp_prev = self._disp_count = self._demux_prev = 0
         self._capture = CaptureThread(dev_name, req_w, req_h, req_fps, codec)
@@ -1829,17 +1692,14 @@ class MainWindow(QMainWindow):
         if in_idx is not None:
             self._audio.start(in_idx, self._aout_combo.currentData())
             self._audio_btn.setChecked(True)
-            self._audio_btn.setText("■ 音訊")
 
     def _toggle_audio(self, checked: bool):
         if checked:
             in_idx = self._ain_combo.currentData()
             if in_idx is not None:
                 self._audio.start(in_idx, self._aout_combo.currentData())
-                self._audio_btn.setText("■ 音訊")
         else:
             self._audio.stop()
-            self._audio_btn.setText("▶ 音訊")
 
     def _on_deband(self, checked: bool):
         self._gl.deband = checked
@@ -1860,9 +1720,12 @@ class MainWindow(QMainWindow):
         self._meter_val = peak if peak >= self._meter_val else self._meter_val * 0.8
         self._level_bar.setValue(int(self._meter_val))
         # 接近爆音時轉紅
-        color = "#ff4136" if self._meter_val > 90 else "#2ecc40"
+        color = "#ff7069" if self._meter_val > 90 else "#68e4c1"
+        if color == getattr(self, "_meter_color", None):
+            return
+        self._meter_color = color
         self._level_bar.setStyleSheet(
-            "QProgressBar{background:#000;border:1px solid #333;border-radius:2px;}"
+            "QProgressBar{background:#323947;border:0px;border-radius:2px;}"
             f"QProgressBar::chunk{{background:{color};}}")
 
     def _pull_frame(self):
@@ -1892,6 +1755,8 @@ class MainWindow(QMainWindow):
             if f is not None:
                 if cap.codec != 'p010':
                     self._save_video_profile(confirmed=True)
+                    if not self._waiting.isHidden():
+                        self._waiting.hide()
                 if self._lan is not None and cap.codec != 'mjpeg_gpu':
                     if isinstance(f, tuple) and len(f) == 2:
                         source, arrival = f
@@ -1984,7 +1849,7 @@ class MainWindow(QMainWindow):
         w, h, req = self._fmt_dims
         if not w:
             return
-        s = f"{w}×{h} @ {req:.0f}fps  ｜  解碼 {self._fps_val:.0f} ｜ 顯示 {self._disp_val:.0f} fps"
+        s = f"{w}×{h} · 要求 {req:g} fps  ｜  解碼 {self._fps_val:.0f} ｜ 顯示 {self._disp_val:.0f} fps"
         cap = self._capture
         if cap is not None and getattr(cap, 'demux_count', 0):   # GPU 零拷貝路徑才有
             s += f" ｜ 收 {self._demux_val:.0f}"
@@ -1994,7 +1859,12 @@ class MainWindow(QMainWindow):
                 s += f" 丟{cap.drop_count}"
             if self._peak_pkt:
                 s += f" ｜ 峰{self._peak_pkt/1e6:.1f}MB/{self._peak_dec:.0f}ms"
-        self._info.setText(s)
+        fmt = modes.FORMATS.get(cap.codec, 'MJPEG · GPU') if cap else ''
+        self._info.setText(f'{w}×{h}   ·   {fmt}   ·   {self._fps_val:.1f} fps')
+        self._info.setToolTip(s)
+        if cap and not cap.sdr_motion and cap.codec != 'p010' and self._telemetry:
+            self._status.setText(s)
+            self._display_status(True)
 
     def _open_lan(self):
         if self._lan_dialog is not None:
@@ -2002,8 +1872,11 @@ class MainWindow(QMainWindow):
             self._lan_dialog.raise_()
             return
         dialog = QDialog(self)
-        dialog.setWindowTitle('測試功能 · 內網串流')
+        dialog.setWindowTitle('FrameSeat · 內網串流')
+        dialog.setMinimumWidth(430)
         layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(20,18,20,20)
+        layout.setSpacing(14)
         try:
             from lan_stream import LanStream, lan_address
             stream = LanStream(lan_address())
@@ -2019,12 +1892,13 @@ class MainWindow(QMainWindow):
         if self._capture:
             self._capture.lan_stream = stream
         self._set_lan_audio()
-        layout.addWidget(QLabel('在內網瀏覽器開啟此網址'))
+        layout.addWidget(player_ui.label('使用同一區網的瀏覽器觀看', 'section'))
+        layout.addWidget(player_ui.label('任何能連到此網址的裝置皆可觀看，請只在受信任的網路上使用。'))
         row = QHBoxLayout()
         url = QLineEdit(stream.url)
         url.setReadOnly(True)
         row.addWidget(url)
-        copy = QPushButton('複製網址')
+        copy = player_ui.button(None, '複製網址', '複製至剪貼簿', None, 'action')
         copy.clicked.connect(lambda: QApplication.clipboard().setText(stream.url))
         row.addWidget(copy)
         layout.addLayout(row)
@@ -2082,6 +1956,24 @@ class MainWindow(QMainWindow):
         self._mirror = None
         self._mirror_btn.setText('第二螢幕')
 
+    def _toggle_metrics(self):
+        self._telemetry = not self._telemetry
+        self._settings.setValue('hdr/telemetry', self._telemetry)
+        self._stats_btn.setChecked(self._telemetry)
+        self._hdr.telemetry_enabled = self._telemetry
+        if self._hdr.renderer:
+            self._hdr.renderer.set_telemetry(self._telemetry)
+        self._refresh_info()
+        self._display_status(bool(self._recovery_note or self._telemetry or self._hdr.problem))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, '_dock'):
+            compact = event.size().width() < 920
+            self._fg_caption.setVisible(not compact)
+            self._vol_slider.setFixedWidth(60 if compact else 98)
+            self._vol_lbl.setVisible(not compact)
+
     def keyPressEvent(self, e):
         key = e.key()
         if key in (Qt.Key_F5, Qt.Key_F6, Qt.Key_F7):
@@ -2092,12 +1984,7 @@ class MainWindow(QMainWindow):
                 return
             self._set_combo_data(self._fg, {Qt.Key_F5:'off', Qt.Key_F6:'60', Qt.Key_F7:'120'}[key])
         elif key == Qt.Key_F8:
-            self._telemetry = not self._telemetry
-            self._settings.setValue('hdr/telemetry', self._telemetry)
-            self._hdr.telemetry_enabled = self._telemetry
-            if self._hdr.renderer:
-                self._hdr.renderer.set_telemetry(self._telemetry)
-            self._display_status(bool(self._recovery_note or (self._hdr.isVisible() and (self._telemetry or self._hdr.problem))))
+            self._toggle_metrics()
         elif key == Qt.Key_F9:
             self._toggle_mirror()
         elif key == Qt.Key_F10:
@@ -2118,6 +2005,7 @@ class MainWindow(QMainWindow):
             self._saved_geo = self.saveGeometry()
             self._bar.hide()
             self._advanced.hide()
+            self._dock.hide()
             self.showFullScreen()
         else:
             self._is_fullscreen = False
@@ -2130,6 +2018,7 @@ class MainWindow(QMainWindow):
                     50, lambda g=self._saved_geo: self.restoreGeometry(g))
             self._bar.setVisible(self._settings_btn.isChecked())
             self._advanced.show()
+            self._dock.show()
         self._display_status(bool(self._recovery_note or (self._hdr.isVisible() and (self._telemetry or self._hdr.problem))))
 
     def closeEvent(self, e):
@@ -2157,12 +2046,6 @@ class MainWindow(QMainWindow):
         nvc_decode.release_context()
         self._audio.stop()
         super().closeEvent(e)
-
-
-def _lbl(text: str) -> QLabel:
-    l = QLabel(text)
-    l.setStyleSheet("color:#ccc;")
-    return l
 
 
 # ─── Entry point ──────────────────────────────────────────────────────────────

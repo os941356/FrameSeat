@@ -4,26 +4,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrameSeat 內網直播</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101115;color:#eee;font:15px system-ui,sans-serif}
-main{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:black}
-canvas,video{width:100%;height:100%;object-fit:contain}
-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#17191d;padding:10px 16px}
-strong{font-size:16px}output{flex:1;color:#bcc5cf;font-variant-numeric:tabular-nums}
-button,select{color:#fff;background:#30343b;border:1px solid #515864;border-radius:6px;padding:8px 14px;cursor:pointer}
-:focus-visible{outline:2px solid #88c7ff}
+:root{color-scheme:dark;--mint:#69ebc2;--line:#303743;--muted:#a7b2c2}
+*{box-sizing:border-box}
+body{margin:0;background:#090c11;color:#e9edf5;font:14px 'Segoe UI','Microsoft JhengHei UI',system-ui,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:black}
+.stage{min-height:0;min-width:0;position:relative;display:grid;place-items:center;overflow:hidden}
+canvas,video{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;position:absolute}
+[hidden]{display:none!important}
+#waiting{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;
+ background:radial-gradient(#7bafbb1c 1px,transparent 1px) center/26px 26px,
+ radial-gradient(ellipse at center,#122326 0%,#090c11 70%);pointer-events:none}
+#waiting svg{width:62px;height:56px;padding:12px 13px;background:#152b2b;color:var(--mint);border:1px solid #31474a;border-radius:16px}
+#waiting b{font-size:18px;letter-spacing:.03em}
+footer,.brand,.tools,button,.pick{display:flex;align-items:center}
+footer{background:#14171e;gap:18px;min-width:0;padding:13px 20px;padding-bottom:max(13px,env(safe-area-inset-bottom));border-top:1px solid #292e37}
+.brand{gap:8px;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.brand svg{width:27px;height:27px;color:var(--mint)}
+#live{display:flex;align-items:center;gap:7px;color:#aab6c5;font-size:12px;font-weight:600;white-space:nowrap}
+#live:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#live.active{color:var(--mint)}
+output{flex:1;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;padding-left:18px;border-left:1px solid var(--line);line-height:1.65}
+.tools{gap:9px}
+button,select{white-space:nowrap;background:#20252e;color:#e5e9f1;font:inherit;border:1px solid #323946;border-radius:8px;padding:0 13px;cursor:pointer;height:37px;transition:background .18s,border-color .18s}
+button{gap:7px;justify-content:center}
+button:hover,select:hover{background:#2b323e;border-color:#46536a}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pick{position:relative;gap:8px;color:var(--muted);font-size:13px}
+.pick svg{position:absolute;right:9px;pointer-events:none;width:15px}
+select{appearance:none;padding-right:30px;min-width:140px;font-size:14px}
+#sound{background:var(--mint);color:#092522;border-color:transparent;font-weight:600;min-width:112px}
+#sound:hover{background:#96f0d6}
+#sound[aria-pressed=true]{color:var(--mint);background:#203f3b}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#full{padding:0 10px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 main:fullscreen,main.immersive{grid-template-rows:1fr}
 main:fullscreen footer,main.immersive footer{display:none}
 main.immersive{position:fixed;inset:0;z-index:10}
+@media(max-width:1000px){
+ footer{flex-wrap:wrap;row-gap:7px;column-gap:13px;padding:10px 15px}
+ output{order:5;flex-basis:100%;border:0;padding:0}
+ .tools{margin-left:auto}
+}
+@media(max-width:625px){
+ footer{padding:13px 14px max(14px,env(safe-area-inset-bottom));gap:10px}
+ .brand{font-size:18px}.brand svg{width:22px}
+ #live{margin-left:auto}
+ output{order:2;font-size:12px}
+ .tools{order:3;width:100%;gap:8px}
+ .pick{flex:1;min-width:0}.pick span{display:none}select{width:100%;min-width:0;padding-left:9px}
+ #sound{min-width:98px;padding:0 9px}button,select{height:42px}
+}
+@media(max-height:490px) and (orientation:landscape){footer{padding:5px 12px;flex-wrap:nowrap}output{order:0;flex-basis:0;font-size:11px}#live,.pick span{display:none}.tools{width:auto}.brand{font-size:0;gap:0}}
 @media(display-mode:fullscreen){main{grid-template-rows:1fr}footer{display:none}}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}}
 </style>
-<main><canvas width="1280" height="720" aria-label="遊戲直播"></canvas><video muted playsinline autoplay hidden aria-label="補幀直播"></video><footer>
-<strong>FrameSeat 直播</strong><output>連線中…</output>
-<label>畫質 <select id="quality"><option value="auto" selected>自動</option><option value="720">720p</option><option value="smooth">1080p60 補幀</option><option value="1080">1080p 原畫</option><option value="1440">1440p</option><option value="2160">4K（2160p）</option></select></label>
-<button id="sound" type="button">開啟聲音</button><button id="full" type="button">全螢幕</button>
-</footer></main>
+<main>
+<section class="stage" aria-label="遊戲畫面">
+<canvas width="1280" height="720" aria-label="遊戲直播"></canvas>
+<video muted playsinline autoplay hidden aria-label="補幀直播"></video>
+<div id="waiting">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v7l-4 4H7l-4-4zM7 11h10"/></svg>
+<b>等待影像訊號</b>
+</div>
+</section>
+<footer>
+<div class="brand"><svg viewBox="0 0 26 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2h20l-3.6 5H1.5zM5 10h13.5L15 15H9L4 22H0L1 16z"/></svg>FrameSeat</div>
+<span id="live">連線中</span>
+<output aria-live="off">正在連接播放器…</output>
+<div class="tools">
+<label class="pick"><span>畫質</span>
+<select id="quality" aria-label="畫質">
+<option value="auto" selected>自動</option><option value="720">720p</option><option value="smooth">1080p60 補幀</option><option value="1080">1080p 原畫</option><option value="1440">1440p</option><option value="2160">4K（2160p）</option>
+</select>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</label>
+<button id="sound" type="button" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 9a4 4 0 0 1 0 6m3-9a8.3 8.3 0 0 1 0 12"/></svg>
+<span>開啟聲音</span></button>
+<button id="full" title="全螢幕" aria-label="全螢幕" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+</div></footer></main>
 <script>
 const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d', {alpha:false});
 const status = document.querySelector('output'), sound = document.querySelector('#sound');
+const live = document.querySelector('#live'), waiting = document.querySelector('#waiting');
+function connection(text, playing = false) {
+  live.textContent = text;
+  live.classList.toggle('active', playing);
+  waiting.hidden = playing;
+}
+function soundState(on) {
+  audible = on;
+  sound.setAttribute('aria-pressed', String(on));
+  sound.querySelector('span').textContent = on ? '靜音' : '開啟聲音';
+}
 let socket, audio, audible = false, nextAudio = 0, timer, retry;
 let painted = 0, lastFrame = 0, fps = 0, estimate = NaN, audioBlocks = 0;
 const quality = document.querySelector('#quality'), main = document.querySelector('main');
@@ -60,6 +134,7 @@ function connect() {
   let sourceFps = 0, streamFps = 0, generatedFps = 0, slowWindows = 0, healthyWindows = 0;
   function request(kind) { if (ws.readyState === WebSocket.OPEN) ws.send(kind); }
   function paintedFrame(width,height,stamp) {
+    if (!waiting.hidden) connection('直播中', true);
     lastFrame = performance.now(); painted++; count++;
     estimate = lastFrame + offset - stamp;
     if (lastFrame-last >= 1000) {
@@ -154,11 +229,14 @@ function connect() {
     };
   }
   ws.onopen = () => {
-    status.textContent = '已連線，等待遊戲影像…';
+    connection('已連線');
+    status.textContent = '等待主機送出影像…';
     lastFrame = 0; fps = 0; estimate = NaN;
     sync(); request('v'); if (audible) request('a');
     timer = setInterval(() => {
-      if (!lastFrame || performance.now() - lastFrame > 2000) status.textContent = '已連線，等待遊戲影像…';
+      if (!lastFrame || performance.now() - lastFrame > 2000) {
+        connection('已連線'); status.textContent = '等待主機送出影像…';
+      }
       sync();
     }, 2000);
   };
@@ -215,7 +293,7 @@ function connect() {
   };
   ws.onclose = () => {
     if (socket !== ws) return;
-    clearInterval(timer); status.textContent = '連線中斷，正在重連…';
+    clearInterval(timer); connection('重新連線'); status.textContent = '連線中斷，正在重試…';
     retry = setTimeout(connect, 1500);
   };
 }
@@ -223,11 +301,11 @@ sound.onclick = async () => {
   if (!audible) {
     try {
       audio ||= new AudioContext({latencyHint:'interactive'});
-      await audio.resume(); nextAudio=0; audible=true; sound.textContent='靜音';
+      await audio.resume(); nextAudio=0; soundState(true);
       if (socket?.readyState===1) socket.send('a');
     } catch(e) { status.textContent='聲音無法啟動：'+e.message; }
   } else {
-    audible=false; sound.textContent='開啟聲音';
+    soundState(false);
     if (socket?.readyState===1) socket.send('mute');
     if (audio) { await audio.close(); audio=null; }
   }

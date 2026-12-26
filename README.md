@@ -24,6 +24,12 @@ A low-latency HDMI capture card player for Windows with measured capture modes, 
 
 [如何判讀 4K120 與 Elgato 規格](docs/CAPTURE_MODES.md) · [SDR 測試方法](docs/HARDWARE_ACCEPTANCE.md) · [HDR 與補幀實測](docs/FRAME_GENERATION.md) · [操作指南](docs/PLAYER.md)
 
+## 播放介面
+
+選擇頂端的視訊來源，按右上角「裝置設定」調整格式、HDR、音訊與延遲。下方控制列可直接切換原畫、補幀與全螢幕。[手機觀眾頁](docs/viewer-mobile.png)可在同一區網透過瀏覽器觀看。
+
+![FrameSeat 桌面版待機畫面與設定欄，示意選項尚未收到影格](docs/desktop.png)
+
 ## 快速開始
 
 準備 Windows x64、64 位元 Python 3.10 以上和可從命令列執行的 [FFmpeg](https://ffmpeg.org/)。在專案目錄開啟 PowerShell。建議先關閉其他佔用擷取卡的程式。
@@ -34,7 +40,7 @@ A low-latency HDMI capture card player for Windows with measured capture modes, 
 ```
 
 - 如需 NVIDIA MJPEG 零拷貝模式，改用 `.\install.bat --nvidia`。該路徑讓已解碼影格留在 GPU 上，MJPEG 本身仍有壓縮。
-- GC553G2 若首次開啟沒有畫面，到「裝置與音訊」先試 **3840×2160、60 fps、NV12**，或 **2560×1440、120 fps、NV12**。確認來源真的送出所需的 HDMI 時序。
+- GC553G2 若首次開啟沒有畫面，到「裝置設定」先試 **3840×2160、60 fps、NV12**，或 **2560×1440、120 fps、NV12**。確認來源真的送出所需的 HDMI 時序。
 - **F5** 原畫、**F6 / F7** 補到 60 / 120 fps、**F8** 效能資訊、**F11** 全螢幕。補幀會增加等待時間，重視操控反應時建議先用原畫。
 - **F10** 啟停區網分享（實驗功能）。觀眾以瀏覽器觀看，可選 1080p60 補幀。HDR 來源在串流端轉成 SDR。只在受信任的區網開啟，能連到服務的裝置可觀看影音。
 - **HDR / 補幀** 需要相容的擷取格式、顯示環境與 GPU。NVIDIA Video Effects 執行庫與模型需另備，可用 `GC553_VFG_RUNTIME` 指定路徑。DirectML High 為另建的選用後端。詳見[操作指南](docs/PLAYER.md)和[建置方法](native/README.md)。
